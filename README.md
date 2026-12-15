@@ -68,6 +68,15 @@ Adresse : `https://www.axe-et-mouvement.fr/admin/`, connexion avec un compte Git
 
 Chaque publication déclenche une reconstruction du site (1 à 2 minutes). Les textes n'acceptent pas de HTML : la mise en page ne peut pas être cassée depuis le CMS. Les espaces insécables et apostrophes typographiques sont ajoutés automatiquement.
 
+## Version 6.15 (site d'entraînement à l'administration)
+
+- L'administration se connecte via `https://www.axe-et-mouvement.fr` (constante `SITE_PRODUCTION` en tête du script de `public/admin/index.html`) : elle ne fonctionne qu'une fois le domaine branché sur Netlify.
+
+- Branche `bac-a-sable` : un site d'entraînement (`https://bac-a-sable--NOM-DU-SITE.netlify.app/admin/`) où Mickaël peut s'exercer dans l'administration sans toucher au vrai site.
+- `public/admin/index.html` choisit la branche selon l'adresse : production → `main`, `bac-a-sable--…` → `bac-a-sable` (avec un bandeau jaune), préprod et autres préversions → administration bloquée. La section `backend` a quitté `config.yml` pour ce fichier.
+- `netlify.toml` : contexte `bac-a-sable` en `noindex`, comme la préprod.
+- Ne jamais fusionner `bac-a-sable` dans une autre branche. Pour la remettre à zéro (et lui donner le code à jour) : `git fetch && git switch bac-a-sable && git reset --hard origin/main && git push --force-with-lease`.
+
 ## Version 6.10 à 6.14
 
 - Boucle du hero : le plan extérieur montre maintenant Mickaël qui s'avance vers la caméra en guidant le groupe (vidéo HD, de 20 s à 24,8 s), plan fixe, coupé avant que sa tête n'atteigne la barre de navigation. Plan « équilibre postural » descendu de 80 px (bande du haut complétée par un flou, cachée sous la navigation) pour la même raison. Boucle de 15,5 s.

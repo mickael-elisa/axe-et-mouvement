@@ -1,22 +1,11 @@
 # Interface d'administration Axe & Mouvement (Decap CMS)
 # Le client modifie textes, images, tarifs et horaires. Aucun champ HTML libre.
 
-backend:
-  name: github
-  repo: mickael-elisa/axe-et-mouvement   # compte GitHub de Mickaël / dépôt du site
-  branch: main
-  base_url: https://www.axe-et-mouvement.fr   # domaine où tourne la fonction OAuth
-  auth_endpoint: .netlify/functions/auth
-  commit_messages:
-    create: "Ajout : {{collection}} « {{slug}} »"
-    update: "Modification : {{collection}} « {{slug}} »"
-    delete: "Suppression : {{collection}} « {{slug}} »"
-    uploadMedia: "Ajout d'une image : {{path}}"
-    deleteMedia: "Suppression d'une image : {{path}}"
+# Connexion à GitHub (dépôt, branche, domaine) : réglée dans public/admin/index.html,
+# pour que l'administration écrive sur « main » en production et sur « bac-a-sable »
+# sur le site d'entraînement, avec le même fichier dans toutes les branches.
 
 locale: fr
-site_url: https://www.axe-et-mouvement.fr
-display_url: https://www.axe-et-mouvement.fr
 logo_url: /logo/axe-et-mouvement-horizontal-couleur.svg
 media_folder: public/media/uploads
 public_folder: /media/uploads
