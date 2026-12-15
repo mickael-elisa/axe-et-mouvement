@@ -1,0 +1,19 @@
+{
+  "ordre": 5,
+  "ancre": "reprogrammation-neuro-posturale",
+  "titre": "Reprogrammation neuro-posturale (RNP)",
+  "icone": "neuro",
+  "accroche": "Mieux percevoir pour mieux bouger",
+  "verbes": "Percevoir · Équilibrer · Optimiser",
+  "description": "Une approche globale du corps qui associe stimulations sensorielles, proprioception et apprentissage moteur pour améliorer la posture, l'équilibre, la coordination et la qualité du mouvement.",
+  "pour_qui": "Sportifs, artistes du mouvement, personnes actives ou sédentaires, ainsi que professionnels du mouvement souhaitant optimiser leur posture, leur équilibre, leur coordination et leurs capacités motrices.",
+  "en_seance": "Bilan neuro-postural, exercices ciblés de stimulation sensorielle, travail des appuis, de la vision, de la respiration et de la proprioception. Une approche complémentaire à l'activité physique et au Pilates.",
+  "ne_fait_pas": "Aucune visée diagnostique ou thérapeutique. Ne remplace pas un suivi médical ou paramédical.",
+  "formats": [
+    "Individuel"
+  ],
+  "avertissement": "",
+  "video": "/media/vision-peripherique-web.mp4",
+  "video_legende": "Test de vision périphérique, l'une des évaluations du bilan neuro-postural.",
+  "rendez_vous": true
+}

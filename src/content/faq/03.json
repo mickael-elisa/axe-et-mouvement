@@ -1,0 +1,5 @@
+{
+  "question": "Combien de personnes y a-t-il dans un cours ?",
+  "reponse": "Les groupes sont limités à {taille} personnes. C'est ce qui me permet de suivre chacun de près, comme en cours particulier.",
+  "ordre": 3
+}

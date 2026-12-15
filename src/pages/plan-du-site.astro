@@ -1,0 +1,17 @@
+---
+import Utilitaire from '../layouts/Utilitaire.astro';
+import { NAVIGATION } from '../lib/navigation';
+import { pratiques } from '../lib/donnees';
+---
+<Utilitaire titre="Plan du site" titreSeo="Plan du site — Axe & Mouvement" description="Toutes les pages du site Axe & Mouvement, studio de Pilates à Ligné." url="/plan-du-site/">
+  <ul>
+    {NAVIGATION.map((l) => (
+      <li><a href={l.href}>{l.label}</a>
+        {l.href === '/mes-pratiques/' && <ul>{pratiques.map((p) => <li><a href={`/mes-pratiques/#${p.ancre}`}>{p.titre}</a></li>)}</ul>}
+      </li>
+    ))}
+    <li><a href="/mentions-legales/">Mentions légales</a></li>
+    <li><a href="/confidentialite/">Politique de confidentialité</a></li>
+    <li><a href="/cgv/">Conditions générales de vente</a></li>
+  </ul>
+</Utilitaire>

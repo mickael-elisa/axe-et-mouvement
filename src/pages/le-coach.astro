@@ -1,0 +1,122 @@
+---
+import { Picture } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import EnTetePage from '../components/EnTetePage.astro';
+import AppelFinal from '../components/AppelFinal.astro';
+import { praticien as p, parametres } from '../lib/donnees';
+import portraitDefaut from '../assets/photos/coach-teaser-carre.jpg';
+import posterShortSpine from '../assets/photos/coach-short-spine-frame.jpg';
+import Clip from '../components/Clip.astro';
+
+const paragraphes = (t: string) => t.split(/\n\s*\n/).filter(Boolean);
+const marque = (t: string) =>
+  t.replace(/\[([^\]]+)\]/g, '<mark class="a-completer">$1</mark>');
+const site = Astro.site!;
+const personne = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  '@id': new URL('/le-coach/#mickael', site).href,
+  name: parametres.praticien,
+  jobTitle: 'Éducateur sportif, professeur de Pilates',
+  worksFor: { '@id': new URL('/#studio', site).href },
+  knowsAbout: ['Pilates', 'Équilibre postural', 'Libération myofasciale', 'Réflexologie'],
+  hasCredential: p.certifications.filter((c) => !c.includes('[')).map((c) => ({ '@type': 'EducationalOccupationalCredential', name: c })),
+  address: { '@type': 'PostalAddress', addressLocality: parametres.adresse.ville, postalCode: parametres.adresse.code_postal, addressCountry: 'FR' },
+  sameAs: Object.values(parametres.reseaux).filter(Boolean),
+};
+---
+<Base
+  titre="Mickaël Elisa, professeur de Pilates à Ligné"
+  description="Ancien basketteur semi-professionnel, éducateur sportif, plus de 10 ans d'enseignement du Pilates. Découvrez mon parcours et mon approche."
+  fil={[{ nom: 'Le coach', url: '/le-coach/' }]}
+  jsonld={[personne]}
+  appelFinal
+>
+  <EnTetePage titre={p.titre} chapeau={p.chapeau} />
+
+  {p.texte_provisoire && (
+    <div class="conteneur provisoire">
+      <p><mark class="a-completer">Texte provisoire</mark> rédigé à partir de l'entretien de cadrage, à relire et à remplacer par le texte de Mickaël.</p>
+    </div>
+  )}
+
+  <section class="section praticien" aria-label="Mon parcours">
+    <div class="conteneur praticien__grille">
+      <aside class="praticien__marge">
+        <figure class="praticien__portrait">
+          {p.portrait
+            ? <img src={p.portrait} alt={p.portrait_alt} width="675" height="900" loading="eager" decoding="async" />
+            : <Picture src={portraitDefaut} formats={['avif', 'webp']} widths={[400, 700, 1080]} sizes="(min-width: 1024px) 40vw, 100vw" alt={p.portrait_alt} loading="eager" class="portrait--carre" />}
+        </figure>
+
+        <div class="parcours">
+          <h2 class="parcours__titre">Parcours</h2>
+          <ol class="parcours__liste" role="list">
+            {p.parcours.map((e) => (
+              <li><span class="parcours__etape">{e.etape}</span><span class="parcours__evenement">{e.evenement}</span></li>
+            ))}
+          </ol>
+        </div>
+      </aside>
+
+      <div class="praticien__texte">
+        <blockquote class="citation praticien__citation"><p>« {p.citation} »</p></blockquote>
+        <Clip class="praticien__clip" src="/media/coach-short-spine.mp4" poster={posterShortSpine} legende="Mickaël en pratique : headstand facing down sur le reformer du studio." titre="Mickaël en pratique sur le reformer" />
+        {p.sections.map((s) => (
+          <section class="flux">
+            <h2>{s.titre}</h2>
+            {paragraphes(s.texte).map((t) => <p>{t}</p>)}
+          </section>
+        ))}
+
+        <section class="certifs" aria-labelledby="certifs-titre">
+          <h2 id="certifs-titre">Certifications et formations</h2>
+          <ul role="list">
+            {p.certifications.map((c) => <li set:html={marque(c)} />)}
+          </ul>
+        </section>
+
+        <aside class="a-retenir nom" aria-labelledby="nom-titre">
+          <h2 id="nom-titre" class="nom__titre">{p.nom_titre}</h2>
+          <p class="nom__accroche">{p.nom_accroche}</p>
+          <p>{p.nom_texte}</p>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <AppelFinal titre="On en parle ?" texte="Réservez une première séance, ou écrivez-moi pour me dire ce qui vous amène. Je vous répondrai honnêtement." />
+</Base>
+
+<style>
+  :global(.praticien__clip) { margin-block: var(--e-6) var(--e-8); }
+  .provisoire { padding-top: var(--e-8); color: var(--texte-secondaire); font-size: var(--t-s); }
+  .praticien__grille { display: grid; gap: var(--e-16); }
+  @media (min-width: 1024px) {
+    .praticien__grille { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--e-24); }
+    .praticien__marge { position: sticky; top: calc(var(--hauteur-entete) + var(--e-8)); align-self: start; }
+  }
+  .praticien__portrait :global(img) { width: 100%; max-width: 34rem; aspect-ratio: 4 / 5; object-fit: cover; border-radius: var(--r-s); }
+  .praticien__portrait :global(img.portrait--carre) { aspect-ratio: 1 / 1; }
+  .praticien__portrait figcaption { margin-top: var(--e-3); color: var(--texte-secondaire); max-width: 26rem; }
+  .parcours { margin-top: var(--e-12); }
+  .parcours__titre { font-size: var(--t-m); margin-bottom: var(--e-4); }
+  .parcours__liste { list-style: none; padding: 0 0 0 var(--e-6); margin: 0; border-left: 1px solid var(--c-accent); display: grid; gap: var(--e-4); }
+  .parcours__liste li { position: relative; display: grid; font-size: var(--t-s); }
+  .parcours__liste li::before {
+    content: ''; position: absolute; left: calc(-1 * var(--e-6) - 4px); top: 0.5em;
+    width: 7px; height: 7px; border-radius: 50%; background: var(--c-creme); border: 1.5px solid var(--c-accent);
+  }
+  .parcours__liste li:last-child::before { background: var(--c-accent); }
+  .parcours__etape { font-weight: 650; }
+  .parcours__evenement { color: var(--texte-secondaire); }
+
+  .praticien__texte { display: grid; gap: var(--e-16); max-width: var(--l-texte); }
+  .praticien__texte h2 { font-size: var(--t-l); }
+  .praticien__citation { color: var(--c-brun); border-left: 2px solid var(--c-accent); padding-left: var(--e-6); }
+  .certifs h2 { margin-bottom: var(--e-6); }
+  .certifs ul { list-style: none; padding: 0; border-top: 1px solid var(--c-accent); }
+  .certifs li { padding-block: var(--e-3); border-bottom: 1px solid var(--filet); }
+  .nom__titre { font-size: var(--t-m) !important; }
+  .nom__accroche { font-family: var(--f-titre); font-style: italic; font-size: var(--t-l); line-height: 1.25; margin-bottom: var(--e-3); }
+</style>

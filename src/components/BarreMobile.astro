@@ -1,0 +1,20 @@
+---
+import Icone from './Icone.astro';
+import { parametres, telephoneLien } from '../lib/donnees';
+---
+<nav class="barre-mobile" aria-label="Accès rapide">
+  <a class="bouton" href={parametres.url_reservation}>Réserver</a>
+  <a class="bouton bouton--secondaire" href={telephoneLien}><Icone nom="telephone" />Appeler</a>
+</nav>
+<style>
+  .barre-mobile {
+    position: fixed; inset: auto 0 0 0; z-index: 40;
+    display: grid; grid-template-columns: 1.4fr 1fr; gap: var(--e-2);
+    padding: var(--e-2) var(--e-4) calc(var(--e-2) + env(safe-area-inset-bottom, 0px));
+    min-height: var(--barre-mobile);
+    background: var(--c-craie);
+    border-top: 1px solid var(--filet-fort);
+  }
+  .barre-mobile .bouton { min-height: 48px; padding-block: var(--e-2); }
+  @media (min-width: 1024px) { .barre-mobile { display: none; } }
+</style>

@@ -1,0 +1,21 @@
+---
+// Ouverture des pages intérieures : claire, centrée, aérée.
+interface Props { titre: string; chapeau?: string; surtitre?: string }
+const { titre, chapeau, surtitre } = Astro.props;
+---
+<section class="ouverture">
+  <div class="conteneur ouverture__contenu">
+    {surtitre && <p class="capitales etiquette">{surtitre}</p>}
+    <h1>{titre}</h1>
+    <span class="trait" aria-hidden="true"></span>
+    {chapeau && <p class="chapeau ouverture__chapeau">{chapeau}</p>}
+    <slot />
+  </div>
+</section>
+<style>
+  .ouverture { padding-block: clamp(4.5rem, 3rem + 5vw, 8.5rem) clamp(3.5rem, 2.5rem + 3vw, 6rem); text-align: center; border-bottom: 1px solid var(--filet); }
+  .ouverture__contenu { display: grid; justify-items: center; gap: var(--e-8); }
+  .ouverture h1 { max-width: 16ch; }
+  .ouverture__chapeau { max-width: 40rem; color: var(--texte-secondaire); }
+  .ouverture :global(.groupe-boutons) { justify-content: center; }
+</style>

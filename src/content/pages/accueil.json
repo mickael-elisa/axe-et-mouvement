@@ -1,0 +1,46 @@
+{
+  "titre_hero": "Retrouver un corps que vous pouvez utiliser pleinement",
+  "sous_titre": "Pilates, équilibre postural, libération myofasciale, réflexologie et reprogrammation neuro-posturale. En petits groupes, en duo ou en individuel, dans mon studio privé à Ligné.",
+  "preuves": [
+    "Plus de 10 ans d'enseignement",
+    "Groupes de {taille} personnes maximum",
+    "Studio privé à Ligné, à 25 min de Nantes"
+  ],
+  "probleme_titre": "Et si votre corps pouvait retrouver un mouvement plus fluide ?",
+  "probleme_chapeau": "J'aide votre corps à ne plus compenser et à retrouver son équilibre.",
+  "probleme_texte": [
+    "La plupart des personnes qui poussent ma porte ont mal au dos. D'autres reprennent après une blessure, un arrêt, une longue période sans bouger. D'autres encore sont sportives et veulent aller plus loin sans se casser.",
+    "Ce qu'elles ont en commun : elles ne veulent pas d'un cours de gym de plus. Elles veulent comprendre ce qui se passe dans leur corps, et retrouver de la liberté dans leurs mouvements."
+  ],
+  "pratiques_titre": "Cinq approches, une seule logique : la vôtre",
+  "pratiques_texte": "Ces disciplines ne sont pas des méthodes que j'applique systématiquement de la même façon. C'est une boîte à outils qui me permet d'adapter chaque séance à la personne qui est en face de moi.",
+  "praticien_titre": "15 ans de basket en semi-professionnel, plus de dix ans d'enseignement",
+  "praticien_texte": [
+    "J'ai joué au basket-ball jusqu'au niveau national et semi-professionnel, de 13 à 30 ans. C'est là que j'ai découvert les exigences du corps : la préparation, la récupération, et surtout la qualité du mouvement.",
+    "Puis je suis devenu éducateur sportif, avant de me spécialiser dans l'accompagnement du mouvement à travers le Pilates. Deux certificats de Pilates, tapis et appareils, niveau super avancé, sept ans en studio, et plus de dix ans d'enseignement aujourd'hui. Je me suis ensuite formé à la réflexologie, à l'équilibre postural, à la libération myofasciale et, dernièrement, à la reprogrammation neuro-posturale."
+  ],
+  "etapes": [
+    {
+      "titre": "On échange.",
+      "texte": "Vous me dites ce qui vous gêne, ce que vous voulez retrouver, ce que vous avez déjà essayé. Je vous dis honnêtement si je peux vous aider."
+    },
+    {
+      "titre": "Une première séance.",
+      "texte": "Un cours d'essai, au tarif d'une séance à l'unité, déduit de votre abonnement si vous continuez. J'observe comment vous bougez."
+    },
+    {
+      "titre": "On avance.",
+      "texte": "Séances de 55 minutes, en petit groupe, en duo ou en solo. J'ajuste au fil des semaines, en fonction de ce que votre corps me montre."
+    }
+  ],
+  "benefices": [
+    "Moins de compensations",
+    "Plus d'équilibre",
+    "Plus de mouvement"
+  ],
+  "sportifs_titre": "Vous êtes sportif ? Parlons-en",
+  "sportifs_texte": "Coureurs, cyclistes, sports collectifs : mon parcours de sportif me permet d'accompagner celles et ceux qui veulent améliorer leur mouvement, retrouver leur niveau après une interruption, ou simplement continuer longtemps. Un appui plus stable et un geste plus économe, c'est du temps gagné sur la blessure.",
+  "formats_titre": "Seul, à deux ou en petit groupe",
+  "formats_texte": "Toutes les séances durent 55 minutes et se réservent en ligne.",
+  "cloture": "Votre corps s'adapte en permanence. Apprenons-lui à mieux bouger."
+}

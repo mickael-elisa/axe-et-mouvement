@@ -1,0 +1,204 @@
+# Interface d'administration Axe & Mouvement (Decap CMS)
+# Le client modifie textes, images, tarifs et horaires. Aucun champ HTML libre.
+
+backend:
+  name: github
+  repo: mickael-elisa/axe-et-mouvement   # compte GitHub de Mickaël / dépôt du site
+  branch: main
+  base_url: https://www.axe-et-mouvement.fr   # domaine où tourne la fonction OAuth
+  auth_endpoint: .netlify/functions/auth
+  commit_messages:
+    create: "Ajout : {{collection}} « {{slug}} »"
+    update: "Modification : {{collection}} « {{slug}} »"
+    delete: "Suppression : {{collection}} « {{slug}} »"
+    uploadMedia: "Ajout d'une image : {{path}}"
+    deleteMedia: "Suppression d'une image : {{path}}"
+
+locale: fr
+site_url: https://www.axe-et-mouvement.fr
+display_url: https://www.axe-et-mouvement.fr
+logo_url: /logo/axe-et-mouvement-horizontal-couleur.svg
+media_folder: public/media/uploads
+public_folder: /media/uploads
+show_preview_links: false
+
+collections:
+  # ------------------------------------------------------------------ Pratiques
+  - name: pratiques
+    label: Mes pratiques
+    label_singular: Pratique
+    folder: src/content/pratiques
+    format: json
+    extension: json
+    create: false
+    delete: false
+    identifier_field: titre
+    fields:
+      - { label: Titre, name: titre, widget: string }
+      - { label: "Accroche (carte de l'accueil)", name: accroche, widget: string }
+      - { label: "Trois verbes", name: verbes, widget: string, hint: "Séparés par « · »" }
+      - { label: "Ce que c'est", name: description, widget: text }
+      - { label: "Pour qui", name: pour_qui, widget: text, hint: "Commencez une ligne par « - » pour en faire une puce. Les autres lignes s'affichent comme du texte." }
+      - { label: "Ce qu'on travaille en séance", name: en_seance, widget: text }
+      - { label: "Ce que ça ne fait pas", name: ne_fait_pas, widget: text }
+      - { label: "Formats disponibles", name: formats, widget: list, field: { label: Format, name: format, widget: string } }
+      - { label: "Mention d'avertissement", name: avertissement, widget: string, required: false }
+      - { label: "Ordre", name: ordre, widget: number, value_type: int }
+      - { label: "Ancre (ne pas modifier)", name: ancre, widget: hidden }
+      - { label: "Icône (ne pas modifier)", name: icone, widget: hidden }
+      - { label: "Vidéo (ne pas modifier)", name: video, widget: hidden }
+      - { label: "Légende de la vidéo", name: video_legende, widget: string, required: false }
+      - { label: "Bouton « Prendre rendez-vous » (boutique)", name: rendez_vous, widget: boolean, default: false, required: false }
+
+  # ------------------------------------------------------------------ Témoignages
+  - name: temoignages
+    label: Témoignages
+    label_singular: Témoignage
+    description: "Uniquement des témoignages réels, avec l'accord écrit de la personne. La section n'apparaît sur l'accueil que si au moins un témoignage est publié."
+    folder: src/content/temoignages
+    format: json
+    extension: json
+    create: true
+    delete: true
+    slug: "{{prenom}}-{{ordre}}"
+    identifier_field: prenom
+    fields:
+      - { label: Prénom, name: prenom, widget: string }
+      - { label: "Âge ou activité", name: contexte, widget: string, hint: "Ex. : 52 ans, ou coureuse" }
+      - { label: Témoignage, name: texte, widget: text, hint: "Le problème d'avant, ce qui a changé, une note humaine." }
+      - { label: Ordre, name: ordre, widget: number, value_type: int, default: 1 }
+      - { label: Publié, name: publie, widget: boolean, default: true }
+
+  # ------------------------------------------------------------------ FAQ
+  - name: faq
+    label: Questions fréquentes
+    label_singular: Question
+    folder: src/content/faq
+    format: json
+    extension: json
+    create: true
+    delete: true
+    slug: "{{ordre}}"
+    identifier_field: question
+    fields:
+      - { label: Question, name: question, widget: string }
+      - { label: Réponse, name: reponse, widget: text, hint: "Écrivez {taille} pour insérer automatiquement la taille maximale des groupes." }
+      - { label: Ordre, name: ordre, widget: number, value_type: int }
+
+  # ------------------------------------------------------------------ Pages
+  - name: pages
+    label: Textes des pages
+    editor: { preview: false }
+    files:
+      - label: Accueil
+        name: accueil
+        file: src/content/pages/accueil.json
+        fields:
+          - { label: "Titre principal", name: titre_hero, widget: string }
+          - { label: "Sous-titre", name: sous_titre, widget: text }
+          - { label: "Trois preuves", name: preuves, widget: list, field: { label: Preuve, name: preuve, widget: string }, hint: "{taille} = taille maximale des groupes" }
+          - { label: "Question d'accroche", name: probleme_titre, widget: string }
+          - { label: "Réponse en une phrase", name: probleme_chapeau, widget: string }
+          - { label: "Texte", name: probleme_texte, widget: list, field: { label: Paragraphe, name: p, widget: text } }
+          - { label: "Pratiques : titre", name: pratiques_titre, widget: string }
+          - { label: "Pratiques : texte", name: pratiques_texte, widget: text }
+          - { label: "Praticien : titre", name: praticien_titre, widget: string }
+          - { label: "Praticien : texte", name: praticien_texte, widget: list, field: { label: Paragraphe, name: p, widget: text } }
+          - label: "Comment ça se passe"
+            name: etapes
+            widget: list
+            fields:
+              - { label: Titre, name: titre, widget: string }
+              - { label: Texte, name: texte, widget: text }
+          - { label: "Bénéfices", name: benefices, widget: list, field: { label: Bénéfice, name: b, widget: string } }
+          - { label: "Sportifs : titre", name: sportifs_titre, widget: string }
+          - { label: "Sportifs : texte", name: sportifs_texte, widget: text }
+          - { label: "Formats : titre", name: formats_titre, widget: string }
+          - { label: "Formats : texte", name: formats_texte, widget: string }
+          - { label: "Phrase de clôture", name: cloture, widget: string }
+      - label: Le coach
+        name: praticien
+        file: src/content/pages/praticien.json
+        fields:
+          - { label: Titre, name: titre, widget: string }
+          - { label: Chapeau, name: chapeau, widget: text }
+          - { label: "Afficher la mention « texte provisoire »", name: texte_provisoire, widget: boolean, default: false }
+          - { label: Portrait, name: portrait, widget: image, required: false, hint: "Format portrait 3:4, 1200 px de haut suffisent." }
+          - { label: "Description du portrait (pour les malvoyants)", name: portrait_alt, widget: string }
+          - { label: "Citation en exergue", name: citation, widget: string }
+          - label: Sections
+            name: sections
+            widget: list
+            fields:
+              - { label: Intertitre, name: titre, widget: string }
+              - { label: Texte, name: texte, widget: text, hint: "Laissez une ligne vide entre deux paragraphes." }
+          - label: Parcours
+            name: parcours
+            widget: list
+            fields:
+              - { label: "Étape", name: etape, widget: string }
+              - { label: "Événement", name: evenement, widget: string }
+          - { label: "Certifications et formations", name: certifications, widget: list, field: { label: Certification, name: c, widget: string } }
+          - { label: "Encadré nom : titre", name: nom_titre, widget: string }
+          - { label: "Encadré nom : accroche", name: nom_accroche, widget: string }
+          - { label: "Encadré nom : texte", name: nom_texte, widget: text }
+      - label: Contact
+        name: contact
+        file: src/content/pages/contact.json
+        fields:
+          - { label: Titre, name: titre, widget: string }
+          - { label: Chapeau, name: chapeau, widget: string }
+          - { label: "Objets de demande", name: demandes, widget: list, field: { label: Objet, name: o, widget: string } }
+          - { label: "Encadré réservation : titre", name: encart_titre, widget: string }
+          - { label: "Encadré réservation : texte", name: encart_texte, widget: string }
+
+  # ------------------------------------------------------------------ Réglages
+  - name: reglages
+    label: Réglages du site
+    editor: { preview: false }
+    files:
+      - label: Coordonnées et réglages
+        name: parametres
+        file: src/content/reglages/parametres.json
+        fields:
+          - { label: "Nom du site", name: nom_site, widget: string }
+          - { label: "Nom complet (avec le praticien)", name: nom_complet, widget: string }
+          - { label: "Praticien", name: praticien, widget: string }
+          - { label: "Baseline", name: baseline, widget: string }
+          - { label: "Phrase de positionnement (pied de page)", name: phrase_positionnement, widget: text }
+          - { label: "Lien des boutons « Réserver »", name: url_reservation, widget: string, hint: "Par défaut, le planning du site : /planning-et-tarifs/#planning" }
+          - { label: "Clé des widgets YouMeThem (token)", name: youmethem_token, widget: string, hint: "Fournie par YouMeThem. Ne la changez que si YouMeThem vous en donne une nouvelle." }
+          - { label: "Page publique YouMeThem (secours)", name: url_youmethem, widget: string, required: false, hint: "Affichée si un widget ne se charge pas. Ex. : https://www.youmethem.fr/fr/groupe/…" }
+          - { label: "Téléphone", name: telephone, widget: string, hint: "Format 06 21 18 19 36" }
+          - { label: "Email", name: email, widget: string }
+          - label: Adresse
+            name: adresse
+            widget: object
+            fields:
+              - { label: Rue, name: rue, widget: string }
+              - { label: "Code postal", name: code_postal, widget: string }
+              - { label: Ville, name: ville, widget: string }
+              - { label: Latitude, name: latitude, widget: number, value_type: float }
+              - { label: Longitude, name: longitude, widget: number, value_type: float }
+          - label: "Horaires d'ouverture"
+            name: horaires
+            widget: list
+            fields:
+              - { label: "Jours (affichés)", name: jours, widget: string }
+              - { label: "Heures (affichées)", name: heures, widget: string }
+              - { label: "Ouverture (HH:MM)", name: ouverture, widget: string }
+              - { label: "Fermeture (HH:MM)", name: fermeture, widget: string }
+              - { label: "Jours pour Google", name: code, widget: select, multiple: true, options: [Monday, Tuesday, Wednesday, Thursday, Friday, Saturday, Sunday] }
+          - { label: "Accès (texte facultatif sous le titre Accès, page Contact)", name: acces, widget: text, required: false }
+          - { label: "Nombre maximum de personnes par groupe", name: taille_groupe_max, widget: string, required: false }
+          - { label: "Années d'enseignement", name: annees_enseignement, widget: string }
+          - label: Réseaux
+            name: reseaux
+            widget: object
+            fields:
+              - { label: Facebook, name: facebook, widget: string, required: false }
+              - { label: Instagram, name: instagram, widget: string, required: false }
+              - { label: "Fiche Google", name: google, widget: string, required: false }
+          - { label: "SIRET (mentions légales)", name: siret, widget: string, required: false }
+          - { label: "Lien NAO INSIGHT (pied de page)", name: credit_url, widget: string, required: false }
+          - { label: "Fourchette de prix (Google)", name: fourchette_prix, widget: string }

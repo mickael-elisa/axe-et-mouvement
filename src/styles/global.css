@@ -1,0 +1,422 @@
+/* ==========================================================================
+   Axe & Mouvement — feuille de style globale (v2, direction « épurée »)
+   Teinte sombre : Noisette. Texte : brun. Le vert ne subsiste que dans le logo.
+   Règle d'or : l'Or #A98F6F reste un décor (filets, chiffres décoratifs sur
+   fond clair en taille display uniquement), jamais un texte courant.
+   ========================================================================== */
+
+/* ---------- Polices auto-hébergées (sous-ensemble latin + français) ---------- */
+@font-face {
+  font-family: "Jost";
+  src: url("/fonts/jost-normal.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Jost";
+  src: url("/fonts/jost-italic.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Newsreader";
+  src: url("/fonts/newsreader-normal.woff2") format("woff2");
+  font-weight: 200 800;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Newsreader";
+  src: url("/fonts/newsreader-italic.woff2") format("woff2");
+  font-weight: 200 800;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Newsreader repli";
+  src: local("Georgia");
+  size-adjust: 94%;
+  ascent-override: 92%;
+}
+
+:root {
+  /* Couleurs */
+  --c-creme: #F4F0E7;
+  --c-craie: #FAF7F1;
+  --c-sable: #E4DCCD;
+  --c-lin: #EDE6DA;          /* intermédiaire crème / sable */
+  --c-vert: #2C4640;         /* vert du logo : réservé au logo */
+  --c-noisette: #6E5642;     /* sections sombres (crème dessus : 6,0) */
+  --c-brun: #45362A;         /* texte et boutons (sur crème : 10,2) */
+  --c-brun-profond: #2F2620; /* pied de page (crème dessus : 13,9) */
+  --c-or: #A98F6F;           /* décor */
+  --c-or-profond: #7C6244;   /* liens et petits textes d'accent sur clair (5,0) */
+  --c-accent: #B8706E;        /* Bois de rose : décor, pastilles, grands chiffres (3,3 sur crème, jamais en texte courant) */
+  --c-accent-voile: #F1DDD8;  /* fond teinté, texte brun dessus */
+  --c-erreur: #8E2F24;
+  --c-succes: #2F5C46;
+
+  --logo-trait: var(--c-brun);
+  --logo-point: var(--c-accent);
+
+  /* Sémantique */
+  --fond: var(--c-creme);
+  --texte: var(--c-brun);
+  --texte-secondaire: color-mix(in srgb, var(--c-brun) 80%, var(--c-creme));
+  --accent: var(--c-or-profond);
+  --lien: var(--c-brun);
+  --filet: color-mix(in srgb, var(--c-brun) 14%, transparent);
+  --filet-fort: color-mix(in srgb, var(--c-brun) 30%, transparent);
+  --focus: var(--c-brun);
+  accent-color: var(--c-accent);
+  --bouton-fond: var(--c-brun);
+  --bouton-fond-survol: var(--c-noisette);
+  --bouton-texte: var(--c-creme);
+  --bouton2-bord: var(--c-brun);
+
+  /* Typographie */
+  --f-titre: "Newsreader", "Newsreader repli", Georgia, serif;
+  --f-texte: "Jost", "Avenir Next", "Segoe UI", system-ui, sans-serif;
+  --t-xs: 0.8125rem;
+  --t-s: clamp(0.94rem, 0.9rem + 0.15vw, 1rem);
+  --t-base: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
+  --t-m: clamp(1.25rem, 1.12rem + 0.5vw, 1.5rem);
+  --t-l: clamp(1.7rem, 1.45rem + 1vw, 2.35rem);
+  --t-xl: clamp(2.2rem, 1.7rem + 2.2vw, 3.6rem);
+  --t-2xl: clamp(2.7rem, 1.8rem + 4.2vw, 5.8rem);
+  --capitales: 0.14em;
+
+  /* Espacement */
+  --e-1: 0.25rem; --e-2: 0.5rem; --e-3: 0.75rem; --e-4: 1rem;
+  --e-6: 1.5rem; --e-8: 2rem; --e-12: 3rem; --e-16: 4rem;
+  --e-24: 6rem; --e-32: 8rem; --e-40: 10rem;
+
+  /* Structure */
+  --l-texte: 62ch;
+  --l-contenu: 1240px;
+  --r-s: 0; --r-m: 0; --r-pilule: 999px;
+  --gouttiere: clamp(1.25rem, 5vw, 4.5rem);
+  --section: clamp(5rem, 4rem + 5vw, 10rem);
+  --hauteur-entete: 84px;
+  --barre-mobile: 64px;
+
+  color-scheme: light;
+}
+
+/* Sections sombres (Noisette) */
+.section--sombre {
+  --fond: var(--c-noisette);
+  --texte: var(--c-creme);
+  --texte-secondaire: color-mix(in srgb, var(--c-creme) 90%, var(--c-noisette));
+  --accent: var(--c-sable);
+  --lien: var(--c-creme);
+  --filet: color-mix(in srgb, var(--c-creme) 20%, transparent);
+  --filet-fort: color-mix(in srgb, var(--c-creme) 40%, transparent);
+  --focus: var(--c-creme);
+  --logo-trait: var(--c-creme);
+  --logo-point: var(--c-accent-voile);
+  --bouton-fond: var(--c-creme);
+  --bouton-fond-survol: var(--c-sable);
+  --bouton-texte: var(--c-brun);
+  --bouton2-bord: var(--c-creme);
+  background: var(--fond);
+  color: var(--texte);
+}
+.section--profonde { --fond: var(--c-brun-profond); }
+.section--sable { --fond: var(--c-sable); --texte-secondaire: color-mix(in srgb, var(--c-brun) 88%, var(--c-sable)); background: var(--fond); }
+.section--lin { --fond: var(--c-lin); background: var(--fond); }
+
+/* ---------- Base ---------- */
+*, *::before, *::after { box-sizing: border-box; }
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  scroll-padding-top: calc(var(--hauteur-entete) + var(--e-4));
+}
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+}
+body {
+  margin: 0;
+  background: var(--c-creme);
+  color: var(--c-brun);
+  font-family: var(--f-texte);
+  font-size: var(--t-base);
+  font-weight: 400;
+  line-height: 1.75;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
+}
+@media (max-width: 1023.98px) {
+  body { padding-bottom: calc(var(--barre-mobile) + env(safe-area-inset-bottom, 0px)); }
+}
+img, video, svg { display: block; max-width: 100%; }
+img, video { height: auto; }
+h1, h2, h3, h4 {
+  font-family: var(--f-titre);
+  font-weight: 300;
+  line-height: 1.1;
+  letter-spacing: -0.015em;
+  margin: 0;
+  text-wrap: balance;
+  font-optical-sizing: auto;
+}
+h1 { font-size: var(--t-2xl); }
+h2 { font-size: var(--t-xl); }
+h3 { font-size: var(--t-m); line-height: 1.25; font-weight: 400; }
+p, ul, ol, dl, figure, blockquote { margin: 0; }
+p { text-wrap: pretty; }
+strong { font-weight: 500; }
+
+a { color: var(--lien); text-decoration-thickness: 1px; text-underline-offset: 5px; text-decoration-color: var(--c-accent); }
+a:hover { text-decoration-thickness: 2px; }
+.section--sombre a:not(.bouton) { text-decoration-color: var(--c-accent-voile); }
+::selection { background: var(--c-accent-voile); color: var(--c-brun); }
+
+:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 3px;
+}
+
+[hidden] { display: none !important; }
+
+.visuellement-cache {
+  position: absolute !important;
+  width: 1px; height: 1px;
+  padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0 0 0 0);
+  white-space: nowrap; border: 0;
+}
+
+.evitement {
+  position: absolute;
+  left: var(--e-4); top: var(--e-4);
+  z-index: 100;
+  padding: var(--e-3) var(--e-4);
+  background: var(--c-brun); color: var(--c-creme);
+  transform: translateY(-200%);
+}
+.evitement:focus { transform: none; }
+
+/* ---------- Mise en page ---------- */
+.conteneur {
+  width: 100%;
+  max-width: calc(var(--l-contenu) + 2 * var(--gouttiere));
+  margin-inline: auto;
+  padding-inline: var(--gouttiere);
+}
+.conteneur--etroit { max-width: calc(52rem + 2 * var(--gouttiere)); }
+.section { padding-block: var(--section); position: relative; }
+.colonne-texte { max-width: var(--l-texte); }
+.flux > * + * { margin-top: var(--flux, var(--e-4)); }
+.flux-l > * + * { margin-top: var(--e-6); }
+.centre { text-align: center; margin-inline: auto; }
+.centre .groupe-boutons { justify-content: center; }
+
+.chapeau {
+  font-size: var(--t-m);
+  line-height: 1.6;
+  font-weight: 300;
+}
+.texte-secondaire { color: var(--texte-secondaire); }
+.petit { font-size: var(--t-s); }
+
+/* Petites capitales espacées : navigation, boutons, repères discrets */
+.capitales {
+  font-family: var(--f-texte);
+  font-size: var(--t-xs);
+  font-weight: 500;
+  letter-spacing: var(--capitales);
+  text-transform: uppercase;
+  line-height: 1.4;
+}
+
+.entete-section { display: grid; gap: var(--e-6); margin-bottom: clamp(3rem, 2rem + 3vw, 5.5rem); }
+.entete-section.centre { justify-items: center; max-width: 44rem; }
+.entete-section .chapeau { color: var(--texte-secondaire); }
+
+/* Filet décoratif court, centré (rappel de l'axe du logo) */
+.trait {
+  display: block;
+  width: 1px; height: 3.5rem;
+  background: var(--c-accent);
+  margin-inline: auto;
+}
+.section--sombre .trait { background: var(--c-accent-voile); }
+
+/* Étiquettes en petites capitales, précédées d'un trait Bois de rose */
+.etiquette, .etiquette-sombre { display: inline-flex; align-items: center; gap: var(--e-3); }
+.etiquette::before, .etiquette-sombre::before { content: ''; width: 1.75rem; height: 1px; background: var(--c-accent); }
+.etiquette { color: var(--texte-secondaire); }
+.etiquette-sombre { color: var(--c-accent-voile); }
+.etiquette-sombre::before { background: var(--c-accent-voile); }
+
+/* ---------- Boutons ---------- */
+.bouton {
+  --_bord: transparent;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--e-3);
+  min-height: 52px;
+  padding: 0 2.1rem;
+  border: 1px solid var(--_bord);
+  border-radius: 0;
+  background: var(--bouton-fond);
+  color: var(--bouton-texte);
+  font: 500 var(--t-xs)/1.2 var(--f-texte);
+  letter-spacing: var(--capitales);
+  text-transform: uppercase;
+  text-decoration: none;
+  text-align: center;
+  cursor: pointer;
+  transition: background-color 220ms ease, color 220ms ease, border-color 220ms ease;
+}
+.bouton:hover { background: var(--bouton-fond-survol); }
+.bouton[disabled], .bouton[aria-disabled="true"] { opacity: 0.55; cursor: not-allowed; }
+.bouton--secondaire {
+  --_bord: var(--bouton2-bord);
+  background: transparent;
+  color: var(--texte);
+}
+.bouton--secondaire:hover { background: var(--texte); color: var(--fond); }
+.bouton--plein { width: 100%; }
+.groupe-boutons { display: flex; flex-wrap: wrap; gap: var(--e-3) var(--e-4); }
+
+/* Lien « capitales » avec trait */
+.lien-trait {
+  display: inline-flex; align-items: center; gap: var(--e-3);
+  min-height: 44px;
+  color: var(--texte);
+  font-size: var(--t-xs); font-weight: 500;
+  letter-spacing: var(--capitales); text-transform: uppercase;
+  text-decoration: none;
+}
+.lien-trait::after {
+  content: ''; width: 2.25rem; height: 1px; background: var(--c-accent);
+  transition: width 260ms ease;
+}
+.lien-trait:hover::after { width: 3.25rem; }
+
+/* ---------- Composants éditoriaux ---------- */
+.a-retenir {
+  background: var(--c-lin);
+  border-top: 2px solid var(--c-accent);
+  padding: clamp(1.75rem, 1rem + 2vw, 3rem);
+  color: var(--c-brun);
+}
+.a-retenir h2, .a-retenir h3 { margin-bottom: var(--e-4); }
+.a-retenir ul { padding-left: 1.1em; display: grid; gap: var(--e-2); }
+.a-retenir li::marker { color: var(--c-accent); }
+.a-retenir a:not(.bouton) { color: var(--c-brun); }
+
+/* Information à fournir par le client : visible mais discrète */
+.a-completer {
+  background: none;
+  color: var(--c-or-profond);
+  border-bottom: 1px dashed currentColor;
+  padding: 0 0.15em;
+  font-family: var(--f-texte);
+  font-style: italic;
+  font-weight: 400;
+  font-size: 0.92em;
+  letter-spacing: 0;
+  text-transform: none;
+}
+.a-completer::before { content: '['; }
+.a-completer::after { content: ']'; }
+.section--sombre .a-completer { color: var(--c-sable); }
+.pastille-exemple {
+  display: inline-block;
+  font: italic 400 0.8125rem/1 var(--f-texte);
+  color: var(--c-or-profond);
+  border-bottom: 1px dashed currentColor;
+}
+
+.citation {
+  font-family: var(--f-titre);
+  font-style: italic;
+  font-weight: 300;
+  font-size: var(--t-l);
+  line-height: 1.3;
+}
+
+.icone { width: 1.25em; height: 1.25em; flex: none; }
+.picto { stroke: currentColor; fill: none; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+.picto .plein { fill: currentColor; stroke: none; }
+
+/* Photographie : pas de cadre, pas d'arrondi */
+.photo img { width: 100%; height: 100%; object-fit: cover; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+.section--sable .a-completer, .section--sable .pastille-exemple { color: var(--c-brun); }
+.creneau .pastille-exemple { color: var(--c-brun); }
+
+/* ==========================================================================
+   Widgets YouMeThem (planning, formules, boutique)
+   Leur HTML est injecté par YouMeThem et reprend les styles de la page :
+   on l'habille ici aux couleurs du site, avec des sélecteurs génériques.
+   À affiner sur le site en ligne si YouMeThem change son code.
+   ========================================================================== */
+.widget-ymt { position: relative; }
+.widget-ymt__contenu {
+  font-family: var(--f-texte);
+  font-size: var(--t-s);
+  color: var(--c-brun);
+  overflow-x: auto;
+}
+.widget-ymt__contenu:empty { display: none; }
+.widget-ymt__chargement {
+  padding: var(--e-8) 0;
+  color: var(--texte-secondaire);
+  font-style: italic;
+  font-weight: 300;
+}
+.widget-ymt.est-charge .widget-ymt__chargement,
+.widget-ymt.est-en-repli .widget-ymt__chargement { display: none; }
+.widget-ymt__repli, .widget-ymt__repli-ns {
+  background: var(--c-craie);
+  border-left: 2px solid var(--c-accent);
+  padding: var(--e-6);
+  max-width: 44rem;
+}
+.widget-ymt__contenu h1, .widget-ymt__contenu h2, .widget-ymt__contenu h3, .widget-ymt__contenu h4, .widget-ymt__contenu h5 {
+  font-family: var(--f-titre); font-weight: 400; color: var(--c-brun); line-height: 1.25;
+  font-size: var(--t-m); margin: var(--e-4) 0 var(--e-2);
+}
+.widget-ymt__contenu p { margin: 0 0 var(--e-2); }
+.widget-ymt__contenu a { color: var(--c-brun); text-decoration-color: var(--c-accent); }
+.widget-ymt__contenu img { max-width: 100%; height: auto; }
+.widget-ymt__contenu table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+.widget-ymt__contenu th, .widget-ymt__contenu td { padding: var(--e-3); border-bottom: 1px solid var(--filet-fort); text-align: left; vertical-align: top; }
+.widget-ymt__contenu th { font-size: var(--t-xs); font-weight: 500; letter-spacing: var(--capitales); text-transform: uppercase; border-bottom-color: var(--c-accent); }
+.widget-ymt__contenu button, .widget-ymt__contenu .btn, .widget-ymt__contenu .button,
+.widget-ymt__contenu input[type='submit'], .widget-ymt__contenu a.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: var(--e-2);
+  min-height: 44px; padding: 0 var(--e-6);
+  background: var(--c-brun); color: var(--c-creme);
+  border: 1px solid var(--c-brun); border-radius: 0;
+  font: 500 var(--t-xs)/1.2 var(--f-texte); letter-spacing: var(--capitales); text-transform: uppercase;
+  text-decoration: none; cursor: pointer;
+  transition: background-color 200ms ease;
+}
+.widget-ymt__contenu button:hover, .widget-ymt__contenu .btn:hover, .widget-ymt__contenu .button:hover { background: var(--c-noisette); border-color: var(--c-noisette); }
+.widget-ymt__contenu button:focus-visible, .widget-ymt__contenu a:focus-visible { outline: 2px solid var(--c-brun); outline-offset: 3px; }
+/* Navigation de semaine ajoutée par le script du planning */
+.widget-ymt__contenu .weekselector { display: flex; flex-wrap: wrap; gap: var(--e-3); align-items: center; margin-bottom: var(--e-6); }
+.widget-ymt__contenu .weekselector button { background: transparent; color: var(--c-brun); }
+.widget-ymt__contenu .weekselector button:hover { background: var(--c-brun); color: var(--c-creme); }
+.widget-ymt__contenu input, .widget-ymt__contenu select, .widget-ymt__contenu textarea {
+  font: inherit; color: var(--c-brun); background: transparent;
+  border: 0; border-bottom: 1px solid var(--filet-fort); border-radius: 0; min-height: 44px;
+}
+.section--sable .widget-ymt__repli { background: var(--c-creme); }

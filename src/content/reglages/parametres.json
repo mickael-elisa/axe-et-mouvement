@@ -1,0 +1,54 @@
+{
+  "nom_site": "Axe & Mouvement",
+  "nom_complet": "Axe & Mouvement — Mickaël Elisa",
+  "praticien": "Mickaël Elisa",
+  "baseline": "Mieux comprendre son corps. Mieux bouger.",
+  "phrase_positionnement": "Pilates, équilibre postural, libération myofasciale, réflexologie et reprogrammation neuro-posturale, en petits groupes, dans un studio privé à Ligné.",
+  "url_reservation": "/planning-et-tarifs/#planning",
+  "youmethem_token": "adb5f6688158e7afc9fb1f096efaaa7b",
+  "url_youmethem": "https://www.youmethem.fr/fr/group/axe-et-mouvement",
+  "telephone": "06 21 18 19 36",
+  "email": "contact@axe-et-mouvement.fr",
+  "adresse": {
+    "rue": "85 rue de la Jochaudière",
+    "code_postal": "44850",
+    "ville": "Ligné",
+    "latitude": 47.4108,
+    "longitude": -1.3765
+  },
+  "horaires": [
+    {
+      "jours": "Du lundi au vendredi",
+      "heures": "9 h – 21 h",
+      "ouverture": "09:00",
+      "fermeture": "21:00",
+      "code": [
+        "Monday",
+        "Tuesday",
+        "Wednesday",
+        "Thursday",
+        "Friday"
+      ]
+    },
+    {
+      "jours": "Samedi",
+      "heures": "9 h – 11 h 30",
+      "ouverture": "09:00",
+      "fermeture": "11:30",
+      "code": [
+        "Saturday"
+      ]
+    }
+  ],
+  "acces": "",
+  "taille_groupe_max": "8",
+  "annees_enseignement": "10",
+  "reseaux": {
+    "facebook": "https://www.facebook.com/mickaelformpilates/",
+    "instagram": "https://www.instagram.com/mickaelformpilates/",
+    "google": ""
+  },
+  "siret": "",
+  "fourchette_prix": "€€",
+  "credit_url": "https://nao-insight.fr"
+}

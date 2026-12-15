@@ -1,0 +1,146 @@
+[build]
+  command = "npm run build"
+  publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "22"
+
+[functions]
+  directory = "netlify/functions"
+
+# Préproduction (branche preprod, https://preprod--NOM-DU-SITE.netlify.app) :
+# build normal, puis en-tête noindex ajouté à ce déploiement seulement,
+# pour que Google n'indexe pas la préprod. La production n'est pas concernée.
+[context.preprod]
+  command = "npm run build && printf '\\n/*\\n  X-Robots-Tag: noindex\\n' >> dist/_headers"
+
+# ---------------------------------------------------------------------------
+# En-têtes : sécurité et cache. Aucun cookie déposé par le site.
+# ---------------------------------------------------------------------------
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    Permissions-Policy = "camera=(), microphone=(), geolocation=(), interest-cohort=()"
+    X-Frame-Options = "SAMEORIGIN"
+    Strict-Transport-Security = "max-age=31536000; includeSubDomains"
+    # YouMeThem : scripts des widgets (www), données (api), images et liens de paiement de leurs modules.
+    Content-Security-Policy = "default-src 'self'; img-src 'self' data: https://*.youmethem.fr; media-src 'self'; font-src 'self' https://*.youmethem.fr; style-src 'self' 'unsafe-inline' https://*.youmethem.fr; script-src 'self' 'unsafe-inline' https://www.youmethem.fr; connect-src 'self' https://*.youmethem.fr; frame-src https://*.youmethem.fr; form-action 'self' https://*.youmethem.fr; frame-ancestors 'self'; base-uri 'self'"
+
+[[headers]]
+  for = "/admin/*"
+  [headers.values]
+    Content-Security-Policy = "default-src 'self'; img-src 'self' data: blob: https://avatars.githubusercontent.com https://raw.githubusercontent.com; media-src 'self' blob:; font-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://unpkg.com; connect-src 'self' https://api.github.com https://raw.githubusercontent.com; frame-src 'self'; base-uri 'self'"
+
+[[headers]]
+  for = "/_astro/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+[[headers]]
+  for = "/fonts/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+[[headers]]
+  for = "/media/*"
+  [headers.values]
+    Cache-Control = "public, max-age=604800"
+
+# ---------------------------------------------------------------------------
+# Redirections 301 depuis l'ancien site Wix (mickaelformpilates.com).
+# L'ancien domaine doit être ajouté comme « domain alias » du site Netlify.
+# Chemins à VÉRIFIER sur l'ancien site avant la bascule (table §10 du brief).
+# ---------------------------------------------------------------------------
+[[redirects]]
+  from = "/boutique-et-rendez-vous/*"
+  to = "/planning-et-tarifs/#soins-et-cadeaux"
+  status = 301
+
+[[redirects]]
+  from = "https://www.mickaelformpilates.com/le-coach"
+  to = "https://www.axe-et-mouvement.fr/le-coach/"
+  status = 301
+  force = true
+[[redirects]]
+  from = "https://www.mickaelformpilates.com/pilates"
+  to = "https://www.axe-et-mouvement.fr/mes-pratiques/#pilates"
+  status = 301
+  force = true
+[[redirects]]
+  from = "https://www.mickaelformpilates.com/reflexologie"
+  to = "https://www.axe-et-mouvement.fr/mes-pratiques/#reflexologie"
+  status = 301
+  force = true
+[[redirects]]
+  from = "https://www.mickaelformpilates.com/r%C3%A9flexologie"
+  to = "https://www.axe-et-mouvement.fr/mes-pratiques/#reflexologie"
+  status = 301
+  force = true
+[[redirects]]
+  from = "https://www.mickaelformpilates.com/pilates-r%C3%A9flexologie"
+  to = "https://www.axe-et-mouvement.fr/mes-pratiques/"
+  status = 301
+  force = true
+[[redirects]]
+  from = "https://www.mickaelformpilates.com/equilibre-postural-ap"
+  to = "https://www.axe-et-mouvement.fr/mes-pratiques/#equilibre-postural"
+  status = 301
+  force = true
+[[redirects]]
+  from = "https://www.mickaelformpilates.com/tarifs*"
+  to = "https://www.axe-et-mouvement.fr/planning-et-tarifs/"
+  status = 301
+  force = true
+[[redirects]]
+  from = "https://www.mickaelformpilates.com/planning*"
+  to = "https://www.axe-et-mouvement.fr/planning-et-tarifs/"
+  status = 301
+  force = true
+[[redirects]]
+  from = "https://www.mickaelformpilates.com/cartes-cadeaux*"
+  to = "https://www.axe-et-mouvement.fr/planning-et-tarifs/"
+  status = 301
+  force = true
+[[redirects]]
+  from = "https://www.mickaelformpilates.com/stages*"
+  to = "https://www.axe-et-mouvement.fr/"
+  status = 301
+  force = true
+[[redirects]]
+  from = "https://www.mickaelformpilates.com/videotheque*"
+  to = "https://www.axe-et-mouvement.fr/"
+  status = 301
+  force = true
+[[redirects]]
+  from = "https://www.mickaelformpilates.com/contact"
+  to = "https://www.axe-et-mouvement.fr/contact/"
+  status = 301
+  force = true
+# Tout le reste de l'ancien domaine → accueil
+[[redirects]]
+  from = "https://www.mickaelformpilates.com/*"
+  to = "https://www.axe-et-mouvement.fr/"
+  status = 301
+  force = true
+[[redirects]]
+  from = "https://mickaelformpilates.com/*"
+  to = "https://www.mickaelformpilates.com/:splat"
+  status = 301
+  force = true
+
+# Variantes du nouveau domaine
+[[redirects]]
+  from = "https://axe-et-mouvement.fr/*"
+  to = "https://www.axe-et-mouvement.fr/:splat"
+  status = 301
+  force = true
+[[redirects]]
+  from = "https://axeetmouvement.fr/*"
+  to = "https://www.axe-et-mouvement.fr/:splat"
+  status = 301
+  force = true
+[[redirects]]
+  from = "https://www.axeetmouvement.fr/*"
+  to = "https://www.axe-et-mouvement.fr/:splat"
+  status = 301
+  force = true

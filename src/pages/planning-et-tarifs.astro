@@ -1,0 +1,155 @@
+---
+import Base from '../layouts/Base.astro';
+import EnTetePage from '../components/EnTetePage.astro';
+import WidgetYouMeThem from '../components/WidgetYouMeThem.astro';
+import TexteTaille from '../components/TexteTaille.astro';
+import { parametres, faq, tailleGroupe, telephoneLien } from '../lib/donnees';
+
+const remplacerTaille = (t: string) => t.replaceAll('{taille}', tailleGroupe || '[X]');
+
+const faqJsonld = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faq.map((q) => ({
+    '@type': 'Question',
+    name: q.question,
+    acceptedAnswer: { '@type': 'Answer', text: remplacerTaille(q.reponse) },
+  })),
+};
+const bonASavoir = [
+  'Les séances durent 55 minutes.',
+  'Toute annulation doit se faire au moins 24 heures à l\'avance.',
+  'Les séances se réservent à l\'avance, en ligne, et se règlent avant le cours.',
+  'Chaque carte est valable pour une durée limitée, indiquée dans sa description (de 3 à 12 mois).',
+  'Un forfait acheté n\'est ni remboursable ni cessible.',
+  'Paiements acceptés : paiement en ligne, espèces, chèque bancaire, chèques-vacances papier et Connect.',
+  'Prévoyez une tenue confortable, sans fermeture éclair (pour votre confort et pour le matériel).',
+];
+---
+<Base
+  titre="Planning, tarifs, soins et cartes cadeaux — Pilates à Ligné (44)"
+  description="Planning des cours de Pilates à Ligné, cartes et tarifs, séances individuelles (équilibre postural, libération myofasciale, réflexologie, reprogrammation neuro-posturale) et cartes cadeaux. Réservation en ligne."
+  fil={[{ nom: 'Planning et tarifs', url: '/planning-et-tarifs/' }]}
+  jsonld={[faqJsonld]}
+  appelFinal
+  widgets={['planning', 'formules', 'boutique']}
+>
+  <EnTetePage titre="Planning et tarifs" chapeau="Séances de 55 minutes, en cours collectif sur tapis ou sur appareils, en duo ou en privé. Toutes les réservations se font en ligne.">
+    <div class="groupe-boutons">
+      <a class="bouton" href="#planning">Voir le planning</a>
+      <a class="bouton bouton--secondaire" href="#tarifs">Voir les cartes</a>
+      <a class="bouton bouton--secondaire" href="#soins-et-cadeaux">Soins et cartes cadeaux</a>
+    </div>
+  </EnTetePage>
+
+  <!-- Planning : widget YouMeThem -->
+  <section class="section planning" id="planning" aria-labelledby="planning-titre">
+    <div class="conteneur">
+      <div class="entete-bloc flux-l colonne-texte">
+        <h2 id="planning-titre">Le planning de la semaine</h2>
+        <p class="texte-secondaire">Cours collectifs sur tapis, sur appareils ou mixtes, en petits groupes de <TexteTaille texte="{taille}" /> personnes au maximum, et séances en privé ou en duo, du lundi au jeudi. Choisissez votre créneau et réservez directement ci-dessous : les places restantes s'affichent en temps réel.</p>
+      </div>
+      <WidgetYouMeThem type="planning" libelle="le planning" />
+    </div>
+  </section>
+
+  <!-- Cartes et abonnements : widget YouMeThem -->
+  <section class="section section--sable tarifs" id="tarifs" aria-labelledby="tarifs-titre">
+    <div class="conteneur">
+      <div class="tarifs__entete">
+        <div class="flux-l">
+          <h2 id="tarifs-titre">Cartes et tarifs</h2>
+          <p class="texte-secondaire">Pour venir aux cours : cartes de 5 à 40 cours, cours à l'unité et formule combinée tapis et appareils, en collectif, en duo ou en privé. Tarifs par personne, achat en ligne.</p>
+        </div>
+        <div class="essai">
+          <p class="capitales">Première fois ?</p>
+          <p class="essai__texte">Le cours d'essai est au tarif d'un cours à l'unité.</p>
+        </div>
+      </div>
+      <WidgetYouMeThem type="formules" libelle="les cartes et tarifs" />
+    </div>
+  </section>
+
+  <!-- Boutique : soins individuels et cartes cadeaux, widget YouMeThem -->
+  <section class="section section--lin" id="soins-et-cadeaux" aria-labelledby="soins-titre">
+    <div class="conteneur">
+      <div class="flux-l colonne-texte">
+        <h2 id="soins-titre">Soins et cartes cadeaux</h2>
+        <p class="texte-secondaire">Les séances individuelles d'équilibre postural, de libération myofasciale, de réflexologie et de reprogrammation neuro-posturale se réservent ici, ainsi que les cartes cadeaux à offrir. Paiement en ligne.</p>
+      </div>
+      <WidgetYouMeThem type="boutique" libelle="les soins et cartes cadeaux" />
+      <p class="tarifs__aide texte-secondaire">Une question avant de réserver ? <a href="/contact/">Écrivez-moi</a> ou appelez-moi au <a href={telephoneLien}>{parametres.telephone}</a>.</p>
+    </div>
+  </section>
+
+
+  <!-- Bon à savoir + FAQ -->
+  <section class="section" aria-labelledby="faq-titre">
+    <div class="conteneur savoir__grille">
+      <aside class="a-retenir savoir" aria-labelledby="savoir-titre">
+        <h2 id="savoir-titre" class="savoir__titre">Bon à savoir</h2>
+        <ul>{bonASavoir.map((b) => <li>{b}</li>)}</ul>
+      </aside>
+      <div>
+        <h2 id="faq-titre" class="faq__titre">Questions fréquentes</h2>
+        <div class="faq">
+          {faq.map((q) => (
+            <details class="faq__item">
+              <summary><span>{q.question}</span></summary>
+              <div class="faq__reponse"><p><TexteTaille texte={q.reponse} /></p></div>
+            </details>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--sable" aria-labelledby="fin-titre">
+    <div class="conteneur fin">
+      <h2 id="fin-titre">Prêt à réserver ?</h2>
+      <div class="groupe-boutons">
+        <a class="bouton" href={parametres.url_reservation}>Réserver une séance</a>
+      </div>
+      <p class="chapeau">Vous préférez en parler avant de réserver ? <a href="/contact/">Écrivez-moi</a>.</p>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .entete-bloc { margin-bottom: var(--e-12); }
+  .tarifs__entete { display: grid; gap: var(--e-8); margin-bottom: var(--e-12); }
+  @media (min-width: 1024px) { .tarifs__entete { grid-template-columns: 1fr minmax(0, 26rem); align-items: end; gap: var(--e-16); } }
+  .tarifs__entete .flux-l { max-width: var(--l-texte); }
+  .essai { background: var(--c-accent-voile); border-left: 3px solid var(--c-accent); padding: var(--e-6); display: grid; gap: var(--e-2); }
+  .essai__texte { font-family: var(--f-titre); font-size: var(--t-m); line-height: 1.4; }
+  .tarifs__aide { margin-top: var(--e-12); }
+
+  /* Savoir + FAQ */
+  .savoir__grille { display: grid; gap: var(--e-16); }
+  @media (min-width: 1024px) { .savoir__grille { grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); } .savoir { align-self: start; } }
+  .savoir__titre, .faq__titre { font-size: var(--t-l); }
+  .faq__titre { margin-bottom: var(--e-6); }
+  .faq { border-top: 1px solid var(--filet-fort); }
+  .faq__item { border-bottom: 1px solid var(--filet-fort); }
+  .faq__item summary {
+    display: flex; justify-content: space-between; gap: var(--e-4); align-items: center;
+    min-height: 56px; padding-block: var(--e-4);
+    cursor: pointer; list-style: none;
+    font-family: var(--f-titre); font-size: var(--t-m); line-height: 1.3;
+  }
+  .faq__item summary::-webkit-details-marker { display: none; }
+  .faq__item summary::after {
+    content: ''; flex: none; width: 14px; height: 14px;
+    background: linear-gradient(var(--c-accent), var(--c-accent)) center / 100% 1.5px no-repeat,
+                linear-gradient(var(--c-accent), var(--c-accent)) center / 1.5px 100% no-repeat;
+    transition: transform 200ms ease;
+  }
+  .faq__item[open] summary::after { transform: rotate(45deg); }
+  .faq__reponse { padding-bottom: var(--e-6); max-width: 62ch; }
+  @media (prefers-reduced-motion: no-preference) {
+    .faq__item[open] .faq__reponse { animation: deplier 220ms ease-out; }
+    @keyframes deplier { from { opacity: 0; transform: translateY(-4px); } }
+  }
+  .fin { display: grid; gap: var(--e-6); }
+</style>
+

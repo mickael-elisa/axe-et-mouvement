@@ -1,0 +1,21 @@
+{
+  "ordre": 1,
+  "ancre": "pilates",
+  "titre": "Pilates",
+  "icone": "pilates",
+  "accroche": "Renforcer en profondeur avec justesse",
+  "verbes": "Renforcer · Tonifier · Respirer",
+  "description": "Le Pilates travaille le contrôle du mouvement, la mobilité, la stabilité et la conscience du corps. C'est précis, structuré, exigeant, et adapté à tous les niveaux. On y apprend à mobiliser son centre pour que le reste du corps travaille moins dans la contrainte.",
+  "pour_qui": "Du débutant au sportif confirmé.",
+  "en_seance": "Respiration, mobilisation de la colonne, travail du centre, coordination, sur tapis ou sur appareils.",
+  "ne_fait_pas": "Ce n'est pas un cours de fitness et ce n'est pas un soin. On ne cherche pas la dépense calorique, on cherche la qualité.",
+  "formats": [
+    "Petit groupe",
+    "Duo",
+    "Individuel"
+  ],
+  "avertissement": "",
+  "video": "/media/pilates-chaise-correction.mp4",
+  "video_legende": "Cours sur la chaise de Pilates, avec un accompagnement personnalisé.",
+  "rendez_vous": false
+}

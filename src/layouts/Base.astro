@@ -1,0 +1,147 @@
+---
+import '../styles/global.css';
+import EnTete from '../components/EnTete.astro';
+import PiedDePage from '../components/PiedDePage.astro';
+import BarreMobile from '../components/BarreMobile.astro';
+import { parametres } from '../lib/donnees';
+
+interface Props {
+  titre: string;
+  description: string;
+  surHero?: boolean;
+  fil?: { nom: string; url: string }[];
+  jsonld?: Record<string, unknown>[];
+  indexer?: boolean;
+  image?: string;
+  /** La page se termine déjà par un appel à réserver : pas de bouton mobile en doublon. */
+  appelFinal?: boolean;
+  /** Widgets YouMeThem présents sur la page : leurs scripts sont chargés en fin de page. */
+  widgets?: ('planning' | 'formules' | 'boutique')[];
+}
+const { titre, description, surHero = false, fil = [], jsonld = [], indexer = true, image = '/og-axe-et-mouvement.jpg', appelFinal = false , widgets = [] } = Astro.props;
+const site = Astro.site!;
+const canonique = new URL(Astro.url.pathname.replace(/\.html$/, '/').replace(/\/index\/$/, '/'), site).href;
+const imageAbs = new URL(image, site).href;
+const a = parametres.adresse;
+
+const entreprise = {
+  '@context': 'https://schema.org',
+  '@type': 'SportsActivityLocation',
+  '@id': new URL('/#studio', site).href,
+  name: parametres.nom_site,
+  alternateName: parametres.nom_complet,
+  description: parametres.phrase_positionnement,
+  slogan: parametres.baseline,
+  url: site.href,
+  image: imageAbs,
+  logo: new URL('/logo/axe-et-mouvement-horizontal-couleur.svg', site).href,
+  telephone: '+33' + parametres.telephone.replace(/\s/g, '').replace(/^0/, ''),
+  email: parametres.email,
+  priceRange: parametres.fourchette_prix,
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: a.rue,
+    postalCode: a.code_postal,
+    addressLocality: a.ville,
+    addressRegion: 'Pays de la Loire',
+    addressCountry: 'FR',
+  },
+  geo: { '@type': 'GeoCoordinates', latitude: a.latitude, longitude: a.longitude },
+  areaServed: ['Ligné', 'Nort-sur-Erdre', 'Ancenis-Saint-Géréon', 'Couffé', 'Le Cellier', 'Mésanger', 'Les Touches', 'Petit-Mars', 'Joué-sur-Erdre', 'Carquefou', 'Nantes'],
+  openingHoursSpecification: parametres.horaires.map((h) => ({
+    '@type': 'OpeningHoursSpecification',
+    dayOfWeek: h.code,
+    opens: h.ouverture,
+    closes: h.fermeture,
+  })),
+  founder: { '@id': new URL('/le-coach/#mickael', site).href },
+  sameAs: Object.values(parametres.reseaux).filter(Boolean),
+};
+const filAriane = fil.length
+  ? {
+      '@context': 'https://schema.org',
+      '@type': 'BreadcrumbList',
+      itemListElement: [{ nom: 'Accueil', url: '/' }, ...fil].map((e, i) => ({
+        '@type': 'ListItem',
+        position: i + 1,
+        name: e.nom,
+        item: new URL(e.url, site).href,
+      })),
+    }
+  : null;
+const scriptsWidgets = {
+  planning: 'https://www.youmethem.fr/dist/widget/fitness/weeklycoming.js',
+  formules: 'https://www.youmethem.fr/dist/widget/formules/formules.js',
+  boutique: 'https://www.youmethem.fr/dist/widget/shop/shop.js',
+};
+const jeton = parametres.youmethem_token;
+const donnees = [entreprise, filAriane, ...jsonld].filter(Boolean);
+---
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>{titre}</title>
+    <meta name="description" content={description} />
+    {indexer ? <link rel="canonical" href={canonique} /> : <meta name="robots" content="noindex" />}
+    <meta name="theme-color" content="#2F2620" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="preload" href="/fonts/jost-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/newsreader-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <slot name="head" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="fr_FR" />
+    <meta property="og:site_name" content={parametres.nom_complet} />
+    <meta property="og:title" content={titre} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonique} />
+    <meta property="og:image" content={imageAbs} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Le studio Axe & Mouvement à Ligné, pendant un cours particulier de Pilates." />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    {donnees.map((d) => <script type="application/ld+json" set:html={JSON.stringify(d)} />)}
+  </head>
+  <body>
+    <a class="evitement" href="#contenu">Aller au contenu</a>
+    <EnTete surHero={surHero} />
+    <main id="contenu" tabindex="-1" class:list={[{ 'main--sous-entete': !surHero }]}>
+      <slot />
+    </main>
+    <PiedDePage avantPied={!appelFinal} />
+    <BarreMobile />
+    {widgets.length > 0 && (
+      <>
+        <script is:inline defer src="https://www.youmethem.fr/dist/widget/widget-env.js"></script>
+        {widgets.map((w) => <script is:inline defer src={`${scriptsWidgets[w]}?token=${jeton}`}></script>)}
+        <script is:inline>
+          // Widgets YouMeThem : on retire l'indicateur de chargement dès que le contenu arrive,
+          // et on affiche le message de repli s'il n'est toujours rien venu au bout de 10 s.
+          document.querySelectorAll('[data-widget-ymt]').forEach(function (bloc) {
+            var contenu = bloc.querySelector('.widget-ymt__contenu');
+            var pret = function () { return contenu && contenu.children.length > 0; };
+            var marquer = function () { bloc.classList.add('est-charge'); contenu.setAttribute('aria-busy', 'false'); };
+            var obs = new MutationObserver(function () {
+              if (pret()) { marquer(); obs.disconnect(); }
+            });
+            obs.observe(contenu, { childList: true });
+            if (pret()) marquer();
+            setTimeout(function () {
+              if (!pret()) { bloc.classList.add('est-en-repli'); bloc.querySelector('.widget-ymt__repli').hidden = false; contenu.setAttribute('aria-busy', 'false'); }
+            }, 10000);
+          });
+        </script>
+      </>
+    )}
+  </body>
+</html>
+
+<style>
+  main:focus { outline: none; }
+  .main--sous-entete { padding-top: calc(var(--hauteur-entete) + env(safe-area-inset-top, 0px)); }
+</style>

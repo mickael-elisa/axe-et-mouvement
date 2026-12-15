@@ -1,0 +1,41 @@
+---
+import Picto from './Picto.astro';
+import type { Pratique } from '../lib/donnees';
+interface Props { pratique: Pratique; niveau?: 'h3' | 'h2' }
+const { pratique: p, niveau: N = 'h3' } = Astro.props;
+---
+<article class="carte-pratique">
+  <div class="carte-pratique__visuel" aria-hidden="true"><Picto nom={p.icone} /></div>
+  <div class="carte-pratique__texte">
+    <N class="carte-pratique__titre"><a href={`/mes-pratiques/#${p.ancre}`}>{p.titre}</a></N>
+    <p>{p.accroche}.</p>
+  </div>
+</article>
+<style>
+  .carte-pratique {
+    position: relative;
+    display: flex; flex-direction: column;
+    background: var(--c-craie);
+    border: 1px solid var(--filet);
+    border-radius: var(--r-s);
+    overflow: hidden;
+  }
+  .carte-pratique__visuel {
+    aspect-ratio: 4 / 5;
+    display: grid; place-items: center;
+    background: var(--c-sable);
+    color: var(--c-brun);
+    --c-accent: var(--c-or-profond);
+  }
+  .carte-pratique__visuel :global(.picto) { width: 52%; height: auto; stroke-width: 1.5; }
+  .carte-pratique__visuel :global(.picto *) { vector-effect: non-scaling-stroke; }
+  .carte-pratique__visuel :global(.accent) { fill: var(--c-or-profond); }
+  .carte-pratique__texte { padding: var(--e-6); display: grid; gap: var(--e-2); }
+  .carte-pratique__titre { font-size: var(--t-m); }
+  .carte-pratique__titre a { color: var(--c-brun); text-decoration: none; }
+  .carte-pratique__titre a::after { content: ''; position: absolute; inset: 0; }
+  .carte-pratique__titre a:hover { text-decoration: underline; text-decoration-thickness: 1px; }
+  .carte-pratique:has(a:focus-visible) { outline: 3px solid var(--c-brun); outline-offset: 2px; }
+  .carte-pratique a:focus-visible { outline: none; }
+  .carte-pratique p { color: var(--texte-secondaire); }
+</style>

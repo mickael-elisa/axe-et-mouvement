@@ -1,0 +1,215 @@
+---
+import Base from '../../layouts/Base.astro';
+import Icone from '../../components/Icone.astro';
+import CarteSituation from '../../components/CarteSituation.astro';
+import { contact as c, parametres, telephoneLien, adresseLigne, itineraire } from '../../lib/donnees';
+const acces = parametres.acces.replace(/\[([^\]]+)\]/g, '<mark class="a-completer">$1</mark>');
+const r = parametres.reseaux;
+---
+<Base
+  titre="Contact — Studio de Pilates à Ligné (44850)"
+  description="85 rue de la Jochaudière, 44850 Ligné. Posez votre question, je réponds sous 48 h."
+  fil={[{ nom: 'Contact', url: '/contact/' }]}
+>
+  <section class="section contact">
+    <div class="conteneur contact__grille">
+      <div class="contact__formulaire">
+        <h1>{c.titre}</h1>
+        <p class="chapeau">{c.chapeau}</p>
+
+        <form name="contact" method="POST" action="/contact/merci/" data-netlify="true" netlify-honeypot="adresse-postale" novalidate class="formulaire" aria-describedby="formulaire-aide">
+          <input type="hidden" name="form-name" value="contact" />
+          <!-- Objet de l'e-mail de notification envoyé par Netlify à contact@axe-et-mouvement.fr -->
+          <input type="hidden" name="subject" data-remove-prefix value="Nouveau message depuis le site Axe & Mouvement" />
+          <p id="formulaire-aide" class="petit texte-secondaire">Tous les champs sont obligatoires, sauf le téléphone.</p>
+
+          <p class="champ-leurre" aria-hidden="true">
+            <label>Ne pas remplir ce champ <input name="adresse-postale" tabindex="-1" autocomplete="off" /></label>
+          </p>
+
+          <div class="champ">
+            <label for="nom">Nom</label>
+            <input id="nom" name="nom" type="text" autocomplete="name" required aria-describedby="nom-erreur" />
+            <p class="champ__erreur" id="nom-erreur" hidden><Icone nom="erreur" /><span>Indiquez votre nom.</span></p>
+          </div>
+          <div class="champ">
+            <label for="email">Email</label>
+            <input id="email" name="email" type="email" autocomplete="email" required aria-describedby="email-erreur" spellcheck="false" />
+            <p class="champ__erreur" id="email-erreur" hidden><Icone nom="erreur" /><span>Indiquez une adresse email valide, par exemple nom@exemple.fr.</span></p>
+          </div>
+          <div class="champ">
+            <label for="telephone">Téléphone <span class="texte-secondaire">(facultatif)</span></label>
+            <input id="telephone" name="telephone" type="tel" autocomplete="tel" inputmode="tel" />
+          </div>
+          <div class="champ">
+            <label for="demande">Votre demande</label>
+            <select id="demande" name="demande" required aria-describedby="demande-erreur">
+              <option value="">Choisissez</option>
+              {c.demandes.map((d) => <option>{d}</option>)}
+            </select>
+            <p class="champ__erreur" id="demande-erreur" hidden><Icone nom="erreur" /><span>Choisissez l'objet de votre demande.</span></p>
+          </div>
+          <div class="champ champ--large">
+            <label for="message">Votre message</label>
+            <textarea id="message" name="message" rows="4" required aria-describedby="message-erreur"></textarea>
+            <p class="champ__erreur" id="message-erreur" hidden><Icone nom="erreur" /><span>Écrivez votre message.</span></p>
+          </div>
+          <div class="champ champ--case">
+            <input id="consentement" name="consentement" type="checkbox" value="oui" required aria-describedby="consentement-erreur" />
+            <label for="consentement">J'accepte que mes données soient utilisées pour répondre à ma demande. Elles sont conservées 3 ans au plus et ne sont jamais cédées. <a href="/confidentialite/">En savoir plus</a>.</label>
+            <p class="champ__erreur" id="consentement-erreur" hidden><Icone nom="erreur" /><span>Votre accord est nécessaire pour que je puisse vous répondre.</span></p>
+          </div>
+
+          <button class="bouton" type="submit">Envoyer mon message</button>
+          <div class="formulaire__statut" role="status" aria-live="polite"></div>
+        </form>
+      </div>
+
+      <aside class="contact__infos" aria-label="Coordonnées du studio">
+        <div class="a-retenir reserver">
+          <h2 class="reserver__titre">{c.encart_titre}</h2>
+          <p>{c.encart_texte}</p>
+          <p><a class="bouton" href={parametres.url_reservation}>Réserver une séance</a></p>
+        </div>
+
+        <address class="coordonnees">
+          <h2>Le studio</h2>
+          <p><Icone nom="lieu" /><span>{adresseLigne}</span></p>
+          <p><Icone nom="telephone" /><a href={telephoneLien}>{parametres.telephone}</a></p>
+          <p><Icone nom="email" /><a href={`mailto:${parametres.email}`}>{parametres.email}</a></p>
+        </address>
+
+        <div>
+          <h2 class="infos__titre">Horaires</h2>
+          <dl class="horaires">{parametres.horaires.map((h) => <div><dt>{h.jours}</dt><dd>{h.heures}</dd></div>)}</dl>
+        </div>
+
+        <div class="flux">
+          <h2 class="infos__titre">Accès</h2>
+          {acces && <p set:html={acces} />}
+          <CarteSituation />
+          <p><a class="bouton bouton--secondaire" href={itineraire} rel="noopener"><Icone nom="itineraire" />Ouvrir l'itinéraire</a></p>
+        </div>
+
+        {(r.facebook || r.instagram) && (
+          <div>
+            <h2 class="infos__titre">Me suivre</h2>
+            <ul class="reseaux" role="list">
+              {r.facebook && <li><a href={r.facebook} rel="noopener"><Icone nom="facebook" />Facebook</a></li>}
+              {r.instagram && <li><a href={r.instagram} rel="noopener"><Icone nom="instagram" />Instagram</a></li>}
+            </ul>
+          </div>
+        )}
+      </aside>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .contact { padding-top: var(--e-16); }
+  .contact__grille { display: grid; gap: var(--e-16); }
+  @media (min-width: 1024px) { .contact__grille { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: var(--e-16); } }
+  .contact__formulaire { display: grid; gap: var(--e-6); align-content: start; }
+  .contact__formulaire h1 { font-size: var(--t-xl); font-weight: 300; }
+  .formulaire { display: grid; grid-template-columns: 1fr; gap: var(--e-8) var(--e-8); margin-top: var(--e-6); max-width: 40rem; align-items: start; }
+  @media (min-width: 640px) {
+    .formulaire { grid-template-columns: 1fr 1fr; }
+    .formulaire > #formulaire-aide, .champ--large, .champ--case, .formulaire > .bouton, .formulaire__statut { grid-column: 1 / -1; }
+  }
+  .champ { display: grid; gap: var(--e-1); align-content: start; }
+  .champ label { font-size: var(--t-xs); font-weight: 500; letter-spacing: var(--capitales); text-transform: uppercase; color: var(--texte-secondaire); }
+  .champ input:not([type='checkbox']), .champ select, .champ textarea {
+    width: 100%; min-height: 44px;
+    padding: var(--e-2) 0;
+    font: 300 var(--t-base)/1.5 var(--f-texte); color: var(--c-brun);
+    background: transparent;
+    border: 0;
+    border-bottom: 1px solid var(--filet-fort);
+    border-radius: 0;
+    transition: border-color 200ms ease;
+  }
+  .champ input:not([type='checkbox']):hover, .champ select:hover, .champ textarea:hover { border-bottom-color: var(--c-brun); }
+  .champ input:not([type='checkbox']):focus, .champ select:focus, .champ textarea:focus { outline: none; border-bottom: 2px solid var(--c-accent); padding-bottom: calc(var(--e-2) - 1px); }
+  .champ textarea { min-height: 8rem; resize: vertical; border: 1px solid var(--filet-fort); padding: var(--e-3) var(--e-4); margin-top: var(--e-2); }
+  .champ textarea:focus { border: 1px solid var(--c-accent); box-shadow: inset 0 0 0 1px var(--c-accent); padding: var(--e-3) var(--e-4); }
+  .champ textarea[aria-invalid='true'] { border: 2px solid var(--c-erreur) !important; }
+  .champ select { appearance: none; cursor: pointer; background-image: linear-gradient(45deg, transparent 50%, var(--c-brun) 50%), linear-gradient(135deg, var(--c-brun) 50%, transparent 50%); background-position: calc(100% - 10px) 55%, calc(100% - 5px) 55%; background-size: 5px 5px; background-repeat: no-repeat; padding-right: var(--e-8); }
+  .champ [aria-invalid='true'] { border-bottom: 2px solid var(--c-erreur) !important; }
+  .champ__erreur { display: flex; gap: var(--e-2); align-items: flex-start; color: var(--c-erreur); font-weight: 500; font-size: var(--t-s); margin-top: var(--e-1); }
+  .champ__erreur .icone { width: 1.1em; height: 1.1em; margin-top: 0.2em; }
+  .champ--case { grid-template-columns: auto 1fr; column-gap: var(--e-3); align-items: start; font-size: var(--t-s); }
+  .champ--case input { width: 20px; height: 20px; margin: 0.2em 0 0; accent-color: var(--c-accent); }
+  .champ--case label { font-size: var(--t-s); font-weight: 300; letter-spacing: 0; text-transform: none; color: var(--c-brun); }
+  .champ--case .champ__erreur { grid-column: 1 / -1; }
+  .champ-leurre { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+  .formulaire .bouton { justify-self: start; }
+  .formulaire .bouton[aria-busy='true'] { opacity: 0.7; cursor: progress; }
+  .formulaire__statut:empty { display: none; }
+  .formulaire__statut { padding: var(--e-4) var(--e-6); border-left: 2px solid currentColor; background: var(--c-lin); display: flex; gap: var(--e-3); }
+  .formulaire__statut.est-succes { color: var(--c-succes); }
+  .formulaire__statut.est-erreur { color: var(--c-erreur); }
+
+  .contact__infos { display: grid; gap: var(--e-12); align-content: start; }
+  .reserver__titre { font-size: var(--t-m) !important; }
+  .reserver p + p { margin-top: var(--e-4); }
+  .coordonnees { font-style: normal; display: grid; gap: var(--e-3); }
+  .coordonnees h2, .infos__titre { font-size: var(--t-m); margin-bottom: var(--e-2); }
+  .coordonnees p { display: flex; gap: var(--e-3); align-items: flex-start; }
+  .coordonnees .icone, .reseaux .icone { width: 1.3em; height: 1.3em; margin-top: 0.12em; }
+  .horaires { display: grid; gap: var(--e-1); }
+  .horaires div { display: flex; flex-wrap: wrap; gap: 0 var(--e-2); }
+  .horaires dt { font-weight: 650; }
+  .horaires dt::after { content: ' :'; }
+  .horaires dd { margin: 0; }
+  .reseaux { list-style: none; padding: 0; display: flex; gap: var(--e-6); }
+  .reseaux a { display: inline-flex; align-items: center; gap: var(--e-2); min-height: 44px; }
+</style>
+
+<script>
+  const form = document.querySelector<HTMLFormElement>('form[name=contact]')!;
+  const statut = form.querySelector<HTMLElement>('.formulaire__statut')!;
+  const bouton = form.querySelector<HTMLButtonElement>('button[type=submit]')!;
+  const champs = [...form.querySelectorAll<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>('[required]')];
+
+  const verifier = (el: (typeof champs)[number]) => {
+    const ok = el.type === 'checkbox' ? (el as HTMLInputElement).checked : el.checkValidity() && el.value.trim() !== '';
+    const erreur = document.getElementById(el.id + '-erreur');
+    el.setAttribute('aria-invalid', String(!ok));
+    if (erreur) erreur.hidden = ok;
+    return ok;
+  };
+  champs.forEach((el) => el.addEventListener('blur', () => { if (el.getAttribute('aria-invalid')) verifier(el); }));
+  champs.forEach((el) => el.addEventListener('change', () => { if (el.getAttribute('aria-invalid')) verifier(el); }));
+
+  const afficher = (type: 'succes' | 'erreur', html: string) => {
+    statut.className = 'formulaire__statut est-' + type;
+    statut.innerHTML = html;
+  };
+
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const invalides = champs.filter((el) => !verifier(el));
+    if (invalides.length) {
+      afficher('erreur', `<p>Le formulaire contient ${invalides.length > 1 ? invalides.length + ' champs à corriger' : 'un champ à corriger'}.</p>`);
+      invalides[0].focus();
+      return;
+    }
+    bouton.setAttribute('aria-busy', 'true');
+    bouton.disabled = true;
+    bouton.textContent = 'Envoi en cours…';
+    try {
+      const donnees = new URLSearchParams(new FormData(form) as any).toString();
+      const rep = await fetch('/', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: donnees });
+      if (!rep.ok) throw new Error(String(rep.status));
+      form.reset();
+      champs.forEach((el) => el.removeAttribute('aria-invalid'));
+      afficher('succes', '<p><strong>Merci, votre message est bien parti.</strong> Je vous réponds sous 48 heures.</p>');
+    } catch {
+      afficher('erreur', '<p>Le message n\'a pas pu être envoyé. Réessayez dans un instant, ou appelez-moi au <a href="tel:+33621181936">06 21 18 19 36</a>.</p>');
+    } finally {
+      bouton.removeAttribute('aria-busy');
+      bouton.disabled = false;
+      bouton.textContent = 'Envoyer mon message';
+    }
+  });
+</script>

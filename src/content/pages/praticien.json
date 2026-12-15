@@ -1,0 +1,81 @@
+{
+  "titre": "Mickaël Elisa, le coach",
+  "chapeau": "Ancien basketteur semi-professionnel, éducateur sportif, professeur de Pilates depuis plus de dix ans. Et toujours en formation.",
+  "texte_provisoire": false,
+  "portrait": "",
+  "portrait_alt": "Mickaël sur le reformer du studio, assis en équilibre sur le box, jambes tendues vers l'avant.",
+  "citation": "Écouter son corps, c'est déjà avancer.",
+  "sections": [
+    {
+      "titre": "Du sport à l'accompagnement du mouvement",
+      "texte": "J'ai joué au basket-ball de 13 à 30 ans, jusqu'au niveau national et semi-professionnel. Le sport de haut niveau m'a appris les exigences du corps : la préparation, la récupération, la blessure, la reprise.\n\nJe suis ensuite devenu éducateur sportif, avec des publics très différents : des enfants, des associations, des adultes, des seniors. Puis un jour, un cours d'essai de Pilates. Ce qui m'a convaincu, c'est que c'était physique, précis et structuré. Pas une mode."
+    },
+    {
+      "titre": "Ma vision : vous aider à retrouver votre corps",
+      "texte": "Mon approche ne se limite plus aujourd'hui à l'enseignement traditionnel du Pilates. Ce qui m'intéresse, c'est de comprendre comment le corps fonctionne : pourquoi certaines choses marchent, et pourquoi d'autres bloquent.\n\nSouvent, une douleur qui revient est le signe que le corps compense. Il contourne une zone qui ne fait plus son travail, et une autre finit par s'user à sa place. Mon travail consiste à repérer ces compensations et à aider le corps à retrouver ses repères.\n\nJe ne vends pas de miracle. Je vous dis ce que j'observe, ce que je propose, et ce qu'on peut raisonnablement attendre."
+    },
+    {
+      "titre": "Un accompagnement pour tous les corps et tous les objectifs",
+      "texte": "Je vous accompagne dans une approche globale du corps, à la recherche d'un mouvement plus fluide et plus conscient.\n\nJe travaille en petits groupes, en duo ou en individuel. Plusieurs personnes me disent qu'elles ont l'impression d'être en cours particulier, même en groupe. C'est exactement ce que je recherche."
+    },
+    {
+      "titre": "Plusieurs approches, un même objectif",
+      "texte": "Le Pilates, l'équilibre postural, la libération myofasciale, la réflexologie et la reprogrammation neuro-posturale ne sont pas des méthodes que j'applique l'une après l'autre. Ce sont des outils. Je choisis, à chaque séance, ce qui sert le mieux votre situation."
+    },
+    {
+      "titre": "Se former pour continuer à progresser",
+      "texte": "Deux certificats de Pilates, tapis et appareils, niveau super avancé, sept ans en studio, puis la réflexologie, l'équilibre postural et la libération myofasciale. Je suis aujourd'hui certifié en reprogrammation neuro-posturale, une approche autour des interactions entre perception, système nerveux, posture et mouvement.\n\nJe me forme parce que chaque personne que j'accompagne me pose de nouvelles questions, et que je veux pouvoir y répondre correctement."
+    },
+    {
+      "titre": "Mon objectif",
+      "texte": "Mon objectif n'est pas de corriger votre posture, mais de mieux comprendre comment votre corps s'organise, comment il s'adapte et comment retrouver de nouvelles possibilités de mouvement."
+    }
+  ],
+  "parcours": [
+    {
+      "etape": "13 ans",
+      "evenement": "Premiers pas en basket-ball"
+    },
+    {
+      "etape": "Jusqu'à 30 ans",
+      "evenement": "Niveau national et semi-professionnel"
+    },
+    {
+      "etape": "Éducateur sportif",
+      "evenement": "Enfants, associations, adultes, seniors"
+    },
+    {
+      "etape": "Un cours d'essai",
+      "evenement": "Découverte du Pilates"
+    },
+    {
+      "etape": "Deux certificats",
+      "evenement": "Pilates tapis et appareils, niveau super avancé"
+    },
+    {
+      "etape": "Sept ans en studio",
+      "evenement": "Enseignement du Pilates"
+    },
+    {
+      "etape": "Plus de 10 ans",
+      "evenement": "D'enseignement aujourd'hui"
+    },
+    {
+      "etape": "Aujourd'hui",
+      "evenement": "Certifié en reprogrammation neuro-posturale"
+    }
+  ],
+  "certifications": [
+    "BPJEPS APT, Brevet professionnel de la jeunesse, de l'éducation populaire et du sport, « Activités physiques pour tous »",
+    "Formation complète Pilates, tapis et appareils, Pilates Nantes®",
+    "Certificat BASI Pilates®, programme Probridge, Studio Rituel",
+    "Praticien en réflexologie plantaire, faciale et palmaire, CNFDI",
+    "Praticien en Équilibre Postural selon AP©, The Balance®",
+    "Libération myofasciale, Simon Dumas",
+    "Membre de la FPMP et de la FIRMA",
+    "Reprogrammation neuro-posturale (RNP)"
+  ],
+  "nom_titre": "Axe & Mouvement, pourquoi ce nom ?",
+  "nom_accroche": "Trouver son axe, libérer son mouvement.",
+  "nom_texte": "L'axe, c'est l'organisation du corps : les appuis, l'alignement, la colonne. Le mouvement, c'est ce que cet axe permet quand il est disponible. Tout mon travail tient dans cette relation."
+}

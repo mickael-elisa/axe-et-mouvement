@@ -1,0 +1,11 @@
+---
+// Logo horizontal inline : couleurs pilotées par --logo-trait (dessin et texte)
+// et --logo-point (vertèbres et esperluette), définies dans global.css.
+import brut from '../assets/logo/horizontal-variables.svg?raw';
+interface Props { class?: string }
+const { class: classe = '' } = Astro.props;
+const svg = brut
+  .replace(/<title[^>]*>.*?<\/title>/, '')
+  .replace(/<svg([^>]*?) role="img" aria-labelledby="t"([^>]*)>/, `<svg$1$2 class="logo ${classe}" aria-hidden="true" focusable="false">`);
+---
+<Fragment set:html={svg} />

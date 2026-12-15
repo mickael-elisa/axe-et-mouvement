@@ -1,0 +1,10 @@
+---
+// Insère la taille maximale des groupes à la place de {taille}, ou un marqueur si elle manque.
+import { tailleGroupe } from '../lib/donnees';
+import AComplet from './AComplet.astro';
+interface Props { texte: string }
+const morceaux = Astro.props.texte.split('{taille}');
+---
+{morceaux.map((m, i) => (
+  <>{m}{i < morceaux.length - 1 && (tailleGroupe ? tailleGroupe : <AComplet texte="X" />)}</>
+))}

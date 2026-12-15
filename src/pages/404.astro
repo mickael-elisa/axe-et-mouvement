@@ -1,0 +1,16 @@
+---
+import Base from '../layouts/Base.astro';
+import EnTetePage from '../components/EnTetePage.astro';
+import { NAVIGATION } from '../lib/navigation';
+---
+<Base titre="Page introuvable — Axe & Mouvement" description="Cette page n'existe pas ou a changé d'adresse." indexer={false}>
+  <EnTetePage titre="Cette page n'existe pas, ou plus" chapeau="Le site a changé d'adresse et de structure. Ce que vous cherchez se trouve sans doute ici :">
+    <ul class="liens-404" role="list">
+      {NAVIGATION.map((l) => <li><a href={l.href}>{l.label}</a></li>)}
+    </ul>
+  </EnTetePage>
+</Base>
+<style>
+  .liens-404 { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: var(--e-2) var(--e-6); font-size: var(--t-m); }
+  .liens-404 a { display: inline-flex; min-height: 44px; align-items: center; }
+</style>

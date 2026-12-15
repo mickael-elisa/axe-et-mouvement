@@ -1,0 +1,61 @@
+---
+// Carte statique légère (aucune iframe, aucun cookie) : schéma de situation
+// dessiné à l'échelle à partir des coordonnées des communes.
+const communes: [string, number, number, ('g' | 'd' | 'h')?][] = [
+  ['Nantes', 47.2184, -1.5536, 'h'],
+  ['Carquefou', 47.2975, -1.4914],
+  ['Nort-sur-Erdre', 47.4389, -1.4983, 'g'],
+  ['Petit-Mars', 47.3947, -1.4531, 'g'],
+  ['Les Touches', 47.4428, -1.4311],
+  ['Joué-sur-Erdre', 47.4961, -1.4194],
+  ['Couffé', 47.3917, -1.2917],
+  ['Le Cellier', 47.3197, -1.345],
+  ['Mésanger', 47.4331, -1.2289],
+  ['Ancenis', 47.3657, -1.177, 'h'],
+];
+const ligne: [number, number] = [47.4108, -1.3765];
+const loire: [number, number][] = [[47.2085, -1.58], [47.225, -1.52], [47.262, -1.455], [47.297, -1.385], [47.318, -1.33], [47.335, -1.262], [47.352, -1.205], [47.363, -1.16], [47.37, -1.12]];
+const erdre: [number, number][] = [[47.222, -1.552], [47.265, -1.546], [47.302, -1.53], [47.34, -1.525], [47.375, -1.51], [47.41, -1.505], [47.44, -1.5]];
+
+const L = { min: -1.6, max: -1.1 }, P = { min: 47.19, max: 47.51 };
+const W = 560, k = W / ((L.max - L.min) * Math.cos((47.35 * Math.PI) / 180));
+const H = Math.round((P.max - P.min) * k);
+const x = (lon: number) => +(((lon - L.min) * Math.cos((47.35 * Math.PI) / 180)) * k).toFixed(1);
+const y = (lat: number) => +((P.max - lat) * k).toFixed(1);
+const trace = (pts: [number, number][]) => {
+  const p = pts.map(([la, lo]) => [x(lo), y(la)]);
+  return 'M' + p.map((q) => q.join(' ')).join(' L');
+};
+// Cercle de 25 km autour de Ligné (zone de chalandise du brief).
+const r25 = +((25 / 111.32) * k).toFixed(1);
+---
+<figure class="situation">
+  <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-labelledby="situation-titre situation-desc">
+    <title id="situation-titre">Schéma de situation du studio à Ligné</title>
+    <desc id="situation-desc">Ligné se trouve au nord-est de Nantes, entre Nort-sur-Erdre et Ancenis, au nord de la Loire.</desc>
+    <rect width={W} height={H} fill="var(--c-craie)" />
+    <circle cx={x(ligne[1])} cy={y(ligne[0])} r={r25} fill="none" stroke="var(--c-sauge)" stroke-width="1" stroke-dasharray="3 5" />
+    <path d={trace(loire)} fill="none" stroke="var(--c-sauge)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" opacity="0.55" />
+    <path d={trace(erdre)} fill="none" stroke="var(--c-sauge)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" opacity="0.55" />
+    <text x={x(-1.33)} y={y(47.297) + 22} class="situation__eau">La Loire</text>
+    <text x={x(-1.528) + 8} y={y(47.33)} class="situation__eau">L'Erdre</text>
+    {communes.map(([n, la, lo, cote]) => (
+      <g>
+        <circle cx={x(lo)} cy={y(la)} r={n === 'Nantes' ? 5 : 3} fill="var(--c-brun)" />
+        <text x={x(lo) + (cote === 'g' ? -8 : cote === 'h' ? 0 : 8)} y={y(la) + (cote === 'h' ? -12 : 4)} text-anchor={cote === 'g' ? 'end' : cote === 'h' ? 'middle' : 'start'} class:list={['situation__ville', { 'situation__ville--forte': n === 'Nantes' }]}>{n}</text>
+      </g>
+    ))}
+    <line x1={x(ligne[1])} y1={y(ligne[0]) - 34} x2={x(ligne[1])} y2={y(ligne[0]) + 34} stroke="var(--c-brun)" stroke-width="1.5" />
+    <circle cx={x(ligne[1])} cy={y(ligne[0])} r="9" fill="var(--c-craie)" stroke="var(--c-brun)" stroke-width="1.5" />
+    <circle cx={x(ligne[1])} cy={y(ligne[0])} r="4" fill="var(--c-brun)" />
+    <text x={x(ligne[1]) + 16} y={y(ligne[0]) - 10} class="situation__studio">Ligné, le studio</text>
+  </svg>
+</figure>
+
+<style>
+  .situation svg { width: 100%; height: auto; border: 1px solid var(--filet); border-radius: var(--r-s); }
+  .situation__ville { font: 500 14px var(--f-texte); fill: var(--c-brun); }
+  .situation__ville--forte { font-weight: 700; font-size: 15px; }
+  .situation__eau { font: italic 400 14px var(--f-titre); fill: #56655a; }
+  .situation__studio { font: 600 19px var(--f-titre); fill: var(--c-brun); }
+</style>

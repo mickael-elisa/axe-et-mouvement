@@ -1,0 +1,26 @@
+---
+import Base from './Base.astro';
+import EnTetePage from '../components/EnTetePage.astro';
+interface Props { titre: string; titreSeo: string; description: string; url: string; indexer?: boolean }
+const { titre, titreSeo, description, url, indexer = true } = Astro.props;
+---
+<Base titre={titreSeo} description={description} fil={[{ nom: titre, url }]} indexer={indexer}>
+  <EnTetePage titre={titre} />
+  <section class="section">
+    <div class="conteneur">
+      <div class="prose"><slot /></div>
+    </div>
+  </section>
+</Base>
+<style>
+  .prose { max-width: var(--l-texte); }
+  .prose :global(h2) { font-size: var(--t-l); margin: var(--e-12) 0 var(--e-4); }
+  .prose :global(h2:first-child) { margin-top: 0; }
+  .prose :global(p), .prose :global(ul), .prose :global(ol) { margin-block: var(--e-4); }
+  .prose :global(ul) { padding-left: 1.2em; }
+  .prose :global(li + li) { margin-top: var(--e-2); }
+  .prose :global(.tableau) { overflow-x: auto; margin-block: var(--e-6); }
+  .prose :global(table) { border-collapse: collapse; width: 100%; min-width: 42rem; font-size: var(--t-s); }
+  .prose :global(th), .prose :global(td) { text-align: left; vertical-align: top; padding: var(--e-3); border-bottom: 1px solid var(--filet-fort); }
+  .prose :global(th) { font-weight: 650; border-bottom: 1.5px solid var(--c-brun); }
+</style>

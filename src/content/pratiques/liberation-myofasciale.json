@@ -1,0 +1,20 @@
+{
+  "ordre": 3,
+  "ancre": "liberation-myofasciale",
+  "titre": "Libération myofasciale",
+  "icone": "fascias",
+  "accroche": "Relâcher les tensions, libérer le corps",
+  "verbes": "Délier · Assouplir · Fluidifier",
+  "description": "Un travail sur les tissus et les fascias pour relâcher les tensions profondes et améliorer la qualité du mouvement.",
+  "pour_qui": "Raideurs, zones qui « tirent », suites de surmenage sportif.",
+  "en_seance": "Travail manuel et avec accessoires, en lien direct avec le mouvement travaillé ensuite.",
+  "ne_fait_pas": "Ce n'est pas un massage de détente, et ce n'est pas un acte de soin.",
+  "formats": [
+    "Individuel",
+    "Intégrée aux séances de Pilates"
+  ],
+  "avertissement": "",
+  "video": "",
+  "video_legende": "",
+  "rendez_vous": true
+}

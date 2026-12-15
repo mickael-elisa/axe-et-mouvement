@@ -1,0 +1,6 @@
+---
+// Marqueur visible d'une information que le client doit fournir.
+interface Props { texte?: string }
+const { texte = 'à compléter' } = Astro.props;
+---
+<mark class="a-completer">{texte}</mark>

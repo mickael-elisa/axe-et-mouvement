@@ -1,0 +1,215 @@
+---
+import Base from '../layouts/Base.astro';
+import EnTetePage from '../components/EnTetePage.astro';
+import AppelFinal from '../components/AppelFinal.astro';
+import Clip from '../components/Clip.astro';
+import { pratiques } from '../lib/donnees';
+import posterPrive from '../assets/photos/prive-pilates-frame.jpg';
+import posterEquilibre from '../assets/photos/equilibre-postural-frame.jpg';
+import posterVision from '../assets/photos/vision-peripherique-frame.jpg';
+import posterChaise from '../assets/photos/pilates-chaise-correction-frame.jpg';
+import photoEquilibre from '../assets/photos/equilibre-postural-seance.jpg';
+import photoReflexo from '../assets/photos/reflexologie-seance.jpg';
+import { Picture } from 'astro:assets';
+
+const posters: Record<string, any> = {
+  '/media/prive-pilates-web.mp4': posterPrive,
+  '/media/pilates-chaise-correction.mp4': posterChaise,
+  '/media/equilibre-postural-web.mp4': posterEquilibre,
+  '/media/vision-peripherique-web.mp4': posterVision,
+};
+// Photo affichée quand la pratique n'a pas de vidéo.
+const photos: Record<string, { src: any; alt: string; legende: string }> = {
+  'equilibre-postural': {
+    src: photoEquilibre,
+    alt: 'Mickaël guide un client debout, penché en appui sur une table, une main posée sur son bassin.',
+    legende: 'Séance d\'équilibre postural : observer, replacer, puis construire le mouvement.',
+  },
+  reflexologie: {
+    src: photoReflexo,
+    alt: 'Mickaël, assis au bout de la table, pratique la réflexologie plantaire sur une cliente allongée sous une serviette.',
+    legende: 'Séance de réflexologie plantaire, au calme, au studio.',
+  },
+};
+const ancres = [
+  ...pratiques.map((p) => ({ id: p.ancre, label: p.titre })),
+  { id: 'sportifs', label: 'Sportifs' },
+];
+// Un retour à la ligne dans le CMS crée une liste à puces.
+const lignes = (t: string) => t.split('\n').map((l) => l.replace(/^[-•*]\s*/, '').trim()).filter(Boolean);
+// Lignes commençant par « - » → puces ; autres lignes → paragraphes.
+const blocs = (t: string) => {
+  const sortie: ({ type: 'p'; texte: string } | { type: 'ul'; items: string[] })[] = [];
+  for (const brute of t.split('\n').map((l) => l.trim()).filter(Boolean)) {
+    const puce = /^[-•*]\s*/.test(brute);
+    const texte = brute.replace(/^[-•*]\s*/, '');
+    const dernier = sortie[sortie.length - 1];
+    if (puce && dernier?.type === 'ul') dernier.items.push(texte);
+    else if (puce) sortie.push({ type: 'ul', items: [texte] });
+    else sortie.push({ type: 'p', texte });
+  }
+  return sortie;
+};
+const verbes = (v: string) => v.split('·').map((x) => x.trim()).join(', ');
+---
+<Base
+  titre="Pilates, équilibre postural, réflexologie à Ligné"
+  description="Cinq approches complémentaires du mouvement, adaptées à chaque personne : Pilates, équilibre postural, libération myofasciale, réflexologie, reprogrammation neuro-posturale."
+  fil={[{ nom: 'Mes pratiques', url: '/mes-pratiques/' }]}
+  appelFinal
+>
+  <EnTetePage surtitre="Une approche globale du corps" titre="Mes pratiques" chapeau="Cinq disciplines, complémentaires. Je ne les applique pas de la même façon à tout le monde : je choisis, à chaque séance, ce qui sert le mieux votre situation." />
+
+  <nav class="sommaire" aria-label="Sur cette page">
+    <ol class="conteneur" role="list">
+      {ancres.map((a) => <li><a class="capitales" href={`#${a.id}`}>{a.label}</a></li>)}
+    </ol>
+  </nav>
+
+  {pratiques.map((p, i) => (
+    <section class:list={['pratique', { 'section--lin': i % 2 === 1 }]} id={p.ancre} aria-labelledby={`${p.ancre}-titre`}>
+      <div class="conteneur pratique__grille">
+        <header class="pratique__entete">
+          <span class="pratique__numero" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+          <h2 id={`${p.ancre}-titre`}>{p.titre}</h2>
+          <p class="capitales texte-secondaire">{verbes(p.verbes)}</p>
+        </header>
+        <div class="pratique__corps">
+          <p class="pratique__chapeau">{p.description}</p>
+          <dl class="rubriques">
+            <div><dt class="capitales">Pour qui</dt><dd class="rubriques__blocs">{blocs(p.pour_qui).map((b) => b.type === 'ul' ? <ul class="rubriques__liste">{b.items.map((l) => <li>{l}</li>)}</ul> : <p>{b.texte}</p>)}</dd></div>
+            <div><dt class="capitales">En séance</dt><dd>{p.en_seance}</dd></div>
+            <div class="rubriques__limite"><dt class="capitales">Ce que ça ne fait pas</dt><dd>{p.ne_fait_pas}</dd></div>
+            <div><dt class="capitales">Formats</dt><dd>{p.formats.join(', ')}</dd></div>
+          </dl>
+          {p.avertissement && <p class="pratique__avertissement">{p.avertissement}</p>}
+          {p.rendez_vous
+            ? <p><a class="bouton" href="/planning-et-tarifs/#soins-et-cadeaux">Prendre rendez-vous<span class="visuellement-cache"> : {p.titre}</span></a></p>
+            : <p><a class="bouton" href="/planning-et-tarifs/#planning">Réserver un cours<span class="visuellement-cache"> : {p.titre}</span></a></p>}
+          {p.video && posters[p.video] ? (
+            <Clip src={p.video} poster={posters[p.video]} legende={p.video_legende} titre={p.titre} />
+          ) : photos[p.ancre] && (
+            <figure class="pratique__photo">
+              <Picture src={photos[p.ancre].src} formats={['avif', 'webp']} widths={[480, Math.min(960, photos[p.ancre].src.width)]} sizes="(min-width: 1024px) 55vw, 100vw" alt={photos[p.ancre].alt} loading="lazy" />
+              <figcaption class="clip__legende">{photos[p.ancre].legende}</figcaption>
+            </figure>
+          )}
+        </div>
+      </div>
+    </section>
+  ))}
+
+  <section class="pratique section--sombre" id="sportifs" aria-labelledby="sportifs-titre">
+    <div class="conteneur pratique__grille">
+      <header class="pratique__entete">
+        <span class="pratique__numero" aria-hidden="true">+</span>
+        <h2 id="sportifs-titre">Pour les sportifs</h2>
+        <p class="capitales etiquette-sombre">Stabiliser, économiser, durer</p>
+      </header>
+      <div class="pratique__corps">
+        <p class="pratique__chapeau">J'ai passé dix-sept ans sur les parquets de basket. Je sais ce que sont une blessure, une reprise, une saison qui s'enchaîne. Coureurs, cyclistes, sports collectifs : on travaille l'appui, la stabilité, la mobilité et la qualité du geste.</p>
+        <dl class="rubriques">
+          <div><dt class="capitales">Pour qui</dt><dd>Reprise après une blessure ou une interruption, recherche de performance, envie de pratiquer longtemps.</dd></div>
+          <div><dt class="capitales">En séance</dt><dd>Pilates orienté vers votre sport, travail des appuis, mobilité, gainage fonctionnel, libération myofasciale si besoin.</dd></div>
+          <div class="rubriques__limite"><dt class="capitales">Ce que ça ne fait pas</dt><dd>Ce n'est pas de la rééducation. Après une blessure, la reprise se fait avec l'accord de votre médecin ou de votre kinésithérapeute.</dd></div>
+          <div><dt class="capitales">Formats</dt><dd>Individuel, duo, petit groupe</dd></div>
+        </dl>
+        <p><a class="bouton" href="/contact/">Parlons de votre pratique</a></p>
+      </div>
+    </div>
+  </section>
+
+  <AppelFinal titre="Par où commencer ?" texte="Le plus simple est une première séance : j'observe comment vous bougez, et je vous propose la suite. Vous pouvez aussi m'écrire avant." />
+</Base>
+
+<style>
+  .pratique__photo { margin: 0; }
+  .pratique__photo :global(img) { width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; object-position: 50% 50%; display: block; }
+  .pratique__photo .clip__legende { margin-top: var(--e-3); font-size: var(--t-xs); letter-spacing: 0.02em; color: var(--texte-secondaire); max-width: 60ch; }
+  .sommaire { position: sticky; top: calc(var(--hauteur-entete) + env(safe-area-inset-top, 0px)); z-index: 10; background: color-mix(in srgb, var(--c-creme) 96%, transparent); backdrop-filter: blur(8px); border-bottom: 1px solid var(--filet); }
+  .sommaire ol { list-style: none; margin-block: 0; display: flex; gap: var(--e-2) var(--e-6); overflow-x: auto; justify-content: safe center; }
+  .sommaire a { display: inline-flex; align-items: center; min-height: 52px; white-space: nowrap; text-decoration: none; color: var(--c-brun); border-bottom: 1px solid transparent; }
+  .sommaire a:hover, .sommaire a.est-active { border-bottom: 2px solid var(--c-accent); }
+
+  /* Arrivée par un lien vers une section : on la place juste sous l'en-tête et le sommaire. */
+  :global(html) { scroll-padding-top: calc(var(--hauteur-entete) + 53px); }
+  .pratique { padding-block: var(--section); }
+  .pratique:focus { outline: none; }
+  .pratique__grille { display: grid; gap: var(--e-12); }
+  @media (min-width: 1024px) {
+    .pratique__grille { grid-template-columns: 5fr 7fr; gap: var(--e-24); }
+    .pratique__entete { position: sticky; top: calc(var(--hauteur-entete) + 52px + var(--e-12)); align-self: start; }
+  }
+  .pratique__entete { display: grid; gap: var(--e-4); align-content: start; }
+  .pratique__numero { font-family: var(--f-titre); font-style: italic; font-weight: 300; font-size: var(--t-l); color: var(--c-accent); }
+  .section--sombre .pratique__numero { color: var(--c-accent-voile); }
+  .pratique__corps { display: grid; gap: var(--e-12); max-width: 40rem; }
+  .pratique__chapeau { font-family: var(--f-titre); font-weight: 300; font-size: var(--t-m); line-height: 1.55; }
+  .rubriques { display: grid; border-top: 1px solid var(--c-accent); }
+  .rubriques > div { display: grid; gap: var(--e-2) var(--e-8); padding-block: var(--e-6); border-bottom: 1px solid var(--filet); }
+  @media (min-width: 768px) { .rubriques > div { grid-template-columns: 11rem minmax(0, 1fr); } }
+  .rubriques dt { color: var(--texte-secondaire); padding-top: 0.3em; }
+  .rubriques dd { margin: 0; }
+  .rubriques__limite dd { font-style: italic; }
+  .rubriques__blocs { display: grid; gap: var(--e-2); }
+  .rubriques__liste { margin: 0; padding-left: 1.1em; display: grid; gap: var(--e-1); }
+  .rubriques__liste li::marker { color: var(--c-accent); }
+  .pratique__avertissement { font-size: var(--t-s); color: var(--texte-secondaire); border-left: 2px solid var(--c-accent); padding-left: var(--e-6); }
+</style>
+
+<script>
+  // Sommaire de la page : défilement vers la section au clic, et onglet actif suivant la lecture.
+  const sommaire = document.querySelector<HTMLElement>('.sommaire')!;
+  const liste = sommaire.querySelector<HTMLElement>('ol')!;
+  const liens = [...sommaire.querySelectorAll<HTMLAnchorElement>('a')];
+  const cibles = liens.map((a) => document.querySelector<HTMLElement>(a.hash)).filter(Boolean) as HTMLElement[];
+  const entete = () => (document.querySelector('header')?.getBoundingClientRect().height ?? 0) + sommaire.offsetHeight;
+  let enDeplacement = false;
+  let finDeplacement = 0;
+
+  const activer = (id: string) => {
+    liens.forEach((a) => {
+      const actif = a.hash === '#' + id;
+      a.classList.toggle('est-active', actif);
+      if (actif) {
+        a.setAttribute('aria-current', 'true');
+        // Fait défiler la barre d'onglets elle-même (mobile), jamais la page.
+        const g = a.offsetLeft - liste.offsetLeft, d = g + a.offsetWidth;
+        if (g < liste.scrollLeft || d > liste.scrollLeft + liste.clientWidth) liste.scrollTo({ left: g - 16, behavior: 'smooth' });
+      } else a.removeAttribute('aria-current');
+    });
+  };
+
+  // Section active : la dernière dont le haut a passé le bas du sommaire.
+  const majActive = () => {
+    if (enDeplacement) return;
+    const seuil = entete() + 40;
+    let id = cibles[0]?.id;
+    for (const c of cibles) if (c.getBoundingClientRect().top <= seuil) id = c.id;
+    if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4) id = cibles[cibles.length - 1].id;
+    if (id) activer(id);
+  };
+
+  liens.forEach((a) => a.addEventListener('click', (ev) => {
+    const cible = document.querySelector<HTMLElement>(a.hash);
+    if (!cible) return;
+    ev.preventDefault();
+    const reduit = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const y = cible.getBoundingClientRect().top + window.scrollY - entete() + 1;
+    enDeplacement = true;
+    activer(cible.id);
+    history.replaceState(null, '', a.hash);
+    window.scrollTo({ top: y, behavior: reduit ? 'auto' : 'smooth' });
+    cible.setAttribute('tabindex', '-1');
+    cible.focus({ preventScroll: true });
+    clearTimeout(finDeplacement);
+    finDeplacement = window.setTimeout(() => { enDeplacement = false; majActive(); }, 1200);
+  }));
+
+  let attente = false;
+  window.addEventListener('scroll', () => {
+    if (enDeplacement) { clearTimeout(finDeplacement); finDeplacement = window.setTimeout(() => { enDeplacement = false; majActive(); }, 150); return; }
+    if (!attente) { attente = true; requestAnimationFrame(() => { attente = false; majActive(); }); }
+  }, { passive: true });
+  majActive();
+</script>

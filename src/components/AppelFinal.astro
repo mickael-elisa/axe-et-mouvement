@@ -1,0 +1,24 @@
+---
+import { parametres } from '../lib/donnees';
+interface Props { titre?: string; texte?: string }
+const { titre = 'Envie d\'essayer ?', texte = 'Réservez une première séance en ligne, ou écrivez-moi si vous préférez en parler avant.' } = Astro.props;
+---
+<!-- Dernier appel avant le pied de page : fond Sable, pour se détacher du pied sombre. -->
+<section class="section section--sable appel" aria-labelledby="appel-titre">
+  <div class="conteneur centre appel__grille">
+    <div class="flux-l">
+      <h2 id="appel-titre">{titre}</h2>
+      <p class="chapeau texte-secondaire">{texte}</p>
+    </div>
+    <div class="groupe-boutons">
+      <a class="bouton" href={parametres.url_reservation}>Réserver une séance</a>
+      <a class="bouton bouton--secondaire" href="/contact/">M'écrire</a>
+    </div>
+  </div>
+</section>
+<style>
+  .appel__grille { display: grid; justify-items: center; gap: var(--e-12); }
+  .appel__grille h2 { font-style: italic; }
+  .appel__grille .flux-l { max-width: 40rem; }
+  .appel__grille .chapeau { color: var(--texte-secondaire); }
+</style>

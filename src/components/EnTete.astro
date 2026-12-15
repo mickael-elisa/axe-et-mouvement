@@ -1,0 +1,183 @@
+---
+import Logo from './Logo.astro';
+import Icone from './Icone.astro';
+import { parametres, telephoneLien } from '../lib/donnees';
+import { NAVIGATION } from '../lib/navigation';
+
+interface Props { surHero?: boolean }
+const { surHero = false } = Astro.props;
+
+const chemin = Astro.url.pathname.replace(/\.html$/, '/').replace(/\/index\/$/, '/');
+const actif = (href: string) => (href === '/' ? chemin === '/' : chemin.startsWith(href));
+---
+<header class="entete" data-etat={surHero ? 'transparent' : 'plein'} data-sur-hero={surHero ? '' : undefined}>
+  <div class="conteneur entete__barre">
+    <a class="entete__logo" href="/" aria-label="Axe & Mouvement, retour à l'accueil">
+      <Logo />
+    </a>
+    <nav class="entete__nav" aria-label="Navigation principale">
+      <ul role="list">
+        {NAVIGATION.map((l) => (
+          <li><a href={l.href} aria-current={actif(l.href) ? 'page' : undefined}>{l.label}</a></li>
+        ))}
+      </ul>
+    </nav>
+    <a class="bouton entete__reserver" href={parametres.url_reservation}>Réserver une séance</a>
+    <button class="entete__menu" type="button" aria-expanded="false" aria-controls="panneau-menu">
+      <Icone nom="menu" class="entete__menu-ouvrir" />
+      <Icone nom="fermer" class="entete__menu-fermer" />
+      <span class="entete__menu-libelle">Menu</span>
+    </button>
+  </div>
+  <div class="panneau section--sombre" id="panneau-menu" hidden>
+    <nav class="conteneur panneau__nav" aria-label="Navigation principale (mobile)">
+      <ul role="list">
+        {NAVIGATION.map((l) => (
+          <li><a href={l.href} aria-current={actif(l.href) ? 'page' : undefined}>{l.label}</a></li>
+        ))}
+      </ul>
+      <div class="panneau__actions">
+        <a class="bouton bouton--plein" href={parametres.url_reservation}>Réserver une séance</a>
+        <a class="bouton bouton--secondaire bouton--plein" href={telephoneLien}>
+          <Icone nom="telephone" />Appeler le {parametres.telephone}
+        </a>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<style>
+  .entete {
+    position: fixed;
+    inset: 0 0 auto 0;
+    z-index: 50;
+    padding-top: env(safe-area-inset-top, 0px);
+    background: color-mix(in srgb, var(--c-creme) 96%, transparent);
+    backdrop-filter: blur(8px);
+    color: var(--c-brun);
+    border-bottom: 1px solid var(--filet);
+    transition: background-color 300ms ease, border-color 300ms ease;
+  }
+  .entete[data-etat='transparent'] {
+    --texte: var(--c-creme);
+    --logo-trait: var(--c-creme);
+    --logo-point: var(--c-accent-voile);
+    --focus: var(--c-creme);
+    --bouton-fond: transparent;
+    --bouton-fond-survol: var(--c-creme);
+    --bouton-texte: var(--c-creme);
+    background: transparent;
+    backdrop-filter: none;
+    border-bottom-color: color-mix(in srgb, var(--c-creme) 22%, transparent);
+    color: var(--c-creme);
+  }
+  .entete[data-etat='transparent'] .entete__reserver { border-color: var(--c-creme); }
+  .entete[data-etat='transparent'] .entete__reserver:hover { color: var(--c-brun); }
+  .entete__barre {
+    display: flex;
+    align-items: center;
+    gap: var(--e-8);
+    min-height: var(--hauteur-entete);
+  }
+  .entete__logo { display: block; flex: none; width: clamp(220px, 19vw, 280px); margin-left: -4px; color: inherit; }
+  .entete__logo :global(.logo) { width: 100%; height: auto; }
+  .entete__nav { margin-left: auto; display: none; }
+  .entete__nav ul { display: flex; gap: 0; padding: 0; margin: 0; list-style: none; }
+  .entete__nav a {
+    display: inline-flex; align-items: center;
+    min-height: 44px;
+    padding: 0 var(--e-3);
+    color: inherit;
+    text-decoration: none;
+    font-size: var(--t-xs);
+    font-weight: 500;
+    white-space: nowrap;
+    letter-spacing: var(--capitales);
+    text-transform: uppercase;
+    background: linear-gradient(var(--c-accent), var(--c-accent)) no-repeat 50% calc(100% - 8px) / 0 2px;
+    transition: background-size 260ms ease;
+  }
+  .entete__nav a:hover, .entete__nav a[aria-current='page'] { background-size: calc(100% - 1.5rem) 2px; }
+  .entete[data-etat='transparent'] .entete__nav a { background-image: linear-gradient(var(--c-accent-voile), var(--c-accent-voile)); }
+  .entete__reserver { display: none; min-height: 44px; padding: 0 var(--e-6); border: 1px solid transparent; white-space: nowrap; flex: none; }
+  .entete__menu {
+    margin-left: auto;
+    display: inline-flex; align-items: center; gap: var(--e-2);
+    min-height: 44px; min-width: 44px;
+    padding: 0 var(--e-2);
+    background: none; border: 0;
+    color: inherit;
+    font: 500 var(--t-xs) var(--f-texte); letter-spacing: var(--capitales); text-transform: uppercase;
+    cursor: pointer;
+  }
+  .entete__menu :global(.entete__menu-fermer) { display: none; }
+  .entete__menu[aria-expanded='true'] :global(.entete__menu-fermer) { display: block; }
+  .entete__menu[aria-expanded='true'] :global(.entete__menu-ouvrir) { display: none; }
+
+  @media (min-width: 1024px) {
+    .entete__reserver { display: inline-flex; margin-left: auto; }
+    .entete__menu { margin-left: 0; }
+  }
+  @media (min-width: 1400px) {
+    .entete__nav { display: block; }
+    .entete__reserver { margin-left: var(--e-4); }
+    .entete__menu { display: none; }
+  }
+
+  .panneau {
+    position: fixed;
+    inset: calc(var(--hauteur-entete) + env(safe-area-inset-top, 0px)) 0 0 0;
+    overflow-y: auto;
+    padding-block: var(--e-12) calc(var(--e-12) + env(safe-area-inset-bottom, 0px));
+  }
+  .panneau__nav ul { list-style: none; padding: 0; margin: 0; }
+  .panneau__nav li a {
+    display: block;
+    padding: var(--e-3) 0;
+    font-family: var(--f-titre);
+    font-weight: 300;
+    font-size: var(--t-xl);
+    line-height: 1.15;
+    color: var(--c-creme);
+    text-decoration: none;
+  }
+  .panneau__nav li a[aria-current='page'] { font-style: italic; text-decoration: underline; text-decoration-color: var(--c-accent-voile); text-decoration-thickness: 1px; text-underline-offset: 8px; }
+  .panneau__actions { display: grid; gap: var(--e-3); margin-top: var(--e-12); max-width: 26rem; }
+  :global(html.menu-ouvert) { overflow: hidden; }
+  :global(html.menu-ouvert) .entete { background: var(--c-noisette); color: var(--c-creme); --logo-trait: var(--c-creme); --logo-point: var(--c-accent-voile); --focus: var(--c-creme); border-bottom-color: transparent; backdrop-filter: none; }
+</style>
+
+<script>
+  const entete = document.querySelector<HTMLElement>('.entete')!;
+  const bouton = entete.querySelector<HTMLButtonElement>('.entete__menu')!;
+  const panneau = document.getElementById('panneau-menu')!;
+
+  // En-tête transparent sur le hero, plein dès qu'on défile.
+  if (entete.hasAttribute('data-sur-hero')) {
+    const maj = () => { entete.dataset.etat = window.scrollY > 24 ? 'plein' : 'transparent'; };
+    maj();
+    window.addEventListener('scroll', maj, { passive: true });
+  }
+
+  const arriere = () => document.querySelectorAll<HTMLElement>('main, footer, .barre-mobile, .avant-pied');
+  const fermer = (rendreFocus = true) => {
+    arriere().forEach((el) => (el.inert = false));
+    bouton.setAttribute('aria-expanded', 'false');
+    panneau.hidden = true;
+    document.documentElement.classList.remove('menu-ouvert');
+    if (rendreFocus) bouton.focus();
+  };
+  bouton.addEventListener('click', () => {
+    const ouvert = bouton.getAttribute('aria-expanded') === 'true';
+    if (ouvert) return fermer();
+    bouton.setAttribute('aria-expanded', 'true');
+    panneau.hidden = false;
+    document.documentElement.classList.add('menu-ouvert');
+    arriere().forEach((el) => (el.inert = true));
+    panneau.querySelector('a')?.focus();
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && !panneau.hidden) fermer();
+  });
+  window.matchMedia('(min-width: 1400px)').addEventListener('change', (m) => { if (m.matches && !panneau.hidden) fermer(false); });
+</script>

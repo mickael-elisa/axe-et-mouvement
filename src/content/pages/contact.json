@@ -1,0 +1,7 @@
+{
+  "titre": "Contact",
+  "chapeau": "Une question avant de réserver ? Écrivez-moi, je réponds sous 48 heures.",
+  "demandes": ["Première prise de contact", "Cours particulier ou duo", "Séances en entreprise", "Autre"],
+  "encart_titre": "Pour réserver une séance, tout se passe en ligne",
+  "encart_texte": "Choisissez votre créneau et réglez directement sur la plateforme de réservation."
+}

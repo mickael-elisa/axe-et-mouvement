@@ -1,0 +1,28 @@
+---
+// Emplacement d'un widget YouMeThem (planning, formules ou boutique).
+// Le script correspondant est chargé en fin de page par Base.astro (prop `widgets`).
+// Tant que le widget n'a rien affiché, un message de repli reste disponible :
+// visible sans JavaScript, et affiché si le widget est toujours vide après 10 s.
+import { parametres, telephoneLien } from '../lib/donnees';
+
+interface Props { type: 'planning' | 'formules' | 'boutique'; libelle: string }
+const { type, libelle } = Astro.props;
+const ids = { planning: 'youmethemCalendarWidget', formules: 'youmethemFormulesWidget', boutique: 'youmethemShopWidget' } as const;
+const lienPublic = parametres.url_youmethem?.trim();
+---
+<div class="widget-ymt" data-widget-ymt={type}>
+  <div id={ids[type]} class="widget-ymt__contenu" aria-live="polite" aria-busy="true"></div>
+  <p class="widget-ymt__chargement" aria-hidden="true">Chargement {libelle}…</p>
+  <div class="widget-ymt__repli" hidden>
+    <p>{libelle.charAt(0).toUpperCase() + libelle.slice(1)} ne s'affiche pas pour le moment.
+      {lienPublic
+        ? <> Vous pouvez <a href={lienPublic} rel="noopener">le consulter directement sur YouMeThem</a>, ou </>
+        : <> Rechargez la page dans un instant, ou </>}
+      appelez-moi au <a href={telephoneLien}>{parametres.telephone}</a>.</p>
+  </div>
+  <noscript>
+    <p class="widget-ymt__repli-ns">Cette partie de la page a besoin de JavaScript.
+      {lienPublic && <> Consultez-la <a href={lienPublic}>sur YouMeThem</a>, ou </>}
+      appelez-moi au <a href={telephoneLien}>{parametres.telephone}</a>.</p>
+  </noscript>
+</div>
