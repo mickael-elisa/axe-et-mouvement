@@ -6,9 +6,71 @@
   <meta name="robots" content="noindex" />
   <title>Administration — Axe & Mouvement</title>
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <style>
+    .bandeau-admin { position: fixed; left: 0; right: 0; bottom: 0; z-index: 9999; padding: 10px 16px; font: 600 15px/1.4 system-ui, sans-serif; text-align: center; }
+    .bandeau-admin--essai { background: #f6c945; color: #2f2620; }
+    .bloque { max-width: 36rem; margin: 15vh auto; padding: 0 20px; font: 17px/1.6 system-ui, sans-serif; color: #2f2620; }
+    .bloque h1 { font-size: 24px; }
+  </style>
 </head>
 <body>
   <!-- Decap CMS, version figée. Script chargé uniquement sur /admin, jamais sur le site public. -->
+  <script>window.CMS_MANUAL_INIT = true;</script>
   <script src="https://unpkg.com/decap-cms@3.16.3/dist/decap-cms.js"></script>
+  <script>
+    (function () {
+      // Où écrit l'administration ?
+      //  - site de production (domaine ou NOM.netlify.app) : branche main ;
+      //  - site d'entraînement (bac-a-sable--NOM.netlify.app) : branche bac-a-sable ;
+      //  - préprod et autres déploiements de branche : bloquée, pour ne jamais modifier la production par erreur.
+      // Adresse du site en production. Elle doit correspondre aux deux adresses
+      // déclarées dans l'application OAuth GitHub (Homepage URL, callback).
+      var SITE_PRODUCTION = 'https://www.axe-et-mouvement.fr';
+      var BAC_A_SABLE = 'bac-a-sable';
+      var hote = location.hostname;
+      var deploiementDeBranche = hote.match(/^([a-z0-9-]+)--[a-z0-9-]+\.netlify\.app$/);
+      var branche = 'main';
+
+      if (deploiementDeBranche) {
+        if (deploiementDeBranche[1] !== BAC_A_SABLE) {
+          document.body.innerHTML = '<div class="bloque"><h1>Administration indisponible ici</h1>' +
+            '<p>Ce site est une préversion. Pour modifier le site, utilisez l\'administration du site en ligne : ' +
+            '<a href="' + SITE_PRODUCTION + '/admin/">' + SITE_PRODUCTION.replace('https://', '') + '/admin</a>.</p></div>';
+          return;
+        }
+        branche = BAC_A_SABLE;
+      }
+
+      CMS.init({
+        config: {
+          site_url: SITE_PRODUCTION,
+          display_url: SITE_PRODUCTION,
+          backend: {
+            name: 'github',
+            repo: 'mickael-elisa/axe-et-mouvement',
+            branch: branche,
+            // La connexion GitHub passe toujours par le domaine de production (application OAuth unique).
+            base_url: SITE_PRODUCTION,
+            auth_endpoint: '.netlify/functions/auth',
+            commit_messages: {
+              create: 'Ajout : {{collection}} « {{slug}} »',
+              update: 'Modification : {{collection}} « {{slug}} »',
+              delete: 'Suppression : {{collection}} « {{slug}} »',
+              uploadMedia: "Ajout d'une image : {{path}}",
+              deleteMedia: "Suppression d'une image : {{path}}"
+            }
+          }
+        }
+      });
+
+      if (branche === BAC_A_SABLE) {
+        var b = document.createElement('div');
+        b.className = 'bandeau-admin bandeau-admin--essai';
+        b.setAttribute('role', 'status');
+        b.textContent = "Site d'entraînement : vos modifications ne touchent pas le vrai site. Elles apparaissent ici en 1 à 2 minutes.";
+        document.body.appendChild(b);
+      }
+    })();
+  </script>
 </body>
 </html>

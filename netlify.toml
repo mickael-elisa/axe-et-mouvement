@@ -14,6 +14,10 @@
 [context.preprod]
   command = "npm run build && printf '\\n/*\\n  X-Robots-Tag: noindex\\n' >> dist/_headers"
 
+# Site d'entraînement à l'administration (branche bac-a-sable) : jamais indexé non plus.
+[context.bac-a-sable]
+  command = "npm run build && printf '\\n/*\\n  X-Robots-Tag: noindex\\n' >> dist/_headers"
+
 # ---------------------------------------------------------------------------
 # En-têtes : sécurité et cache. Aucun cookie déposé par le site.
 # ---------------------------------------------------------------------------
