@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /admin/
+Disallow: /contact/merci/
+
+Sitemap: https://www.axe-et-mouvement.fr/sitemap-index.xml
