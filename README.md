@@ -68,6 +68,10 @@ Adresse : `https://www.axe-et-mouvement.fr/admin/`, connexion avec un compte Git
 
 Chaque publication déclenche une reconstruction du site (1 à 2 minutes). Les textes n'acceptent pas de HTML : la mise en page ne peut pas être cassée depuis le CMS. Les espaces insécables et apostrophes typographiques sont ajoutés automatiquement.
 
+## Version 6.16
+
+- « Soins » remplacé, à la demande de Mickaël qui n'est pas thérapeute : section boutique « Pratiques corporelles et posturales, cartes cadeaux », bouton « Pratiques corporelles et cartes cadeaux », ancre `#pratiques-et-cadeaux` (boutons « Prendre rendez-vous » et redirection de l'ancienne boutique mis à jour). Les phrases « ce n'est pas un soin » (Pilates, libération myofasciale) sont gardées.
+
 ## Version 6.15 (site d'entraînement à l'administration)
 
 - L'administration se connecte via `https://www.axe-et-mouvement.fr` (constante `SITE_PRODUCTION` en tête du script de `public/admin/index.html`) : elle ne fonctionne qu'une fois le domaine branché sur Netlify.
@@ -114,7 +118,7 @@ Chaque publication déclenche une reconstruction du site (1 à 2 minutes). Les t
 - Accueil : bandeau de trois photos supprimé.
 - Mes pratiques : photo du bilan postural recadrée serré (4:3) sur Mickaël et la cliente.
 - Mes pratiques : bouton « Réserver un cours » (vers le planning) pour les pratiques sans rendez-vous individuel, comme le Pilates.
-- **Widget Boutique** : section « Soins et cartes cadeaux » (`#soins-et-cadeaux`) sous « Cartes et tarifs », sur la page Planning et tarifs. Formules = cartes pour venir aux cours ; boutique = soins individuels (équilibre postural, libération myofasciale, réflexologie) et cartes cadeaux. Les boutons « Prendre rendez-vous » de « Mes pratiques » et l'ancienne adresse `/boutique-et-rendez-vous/` (301) y mènent.
+- **Widget Boutique** : section boutique (`#pratiques-et-cadeaux`) sous « Cartes et tarifs », sur la page Planning et tarifs. Formules = cartes pour venir aux cours ; boutique = soins individuels (équilibre postural, libération myofasciale, réflexologie) et cartes cadeaux. Les boutons « Prendre rendez-vous » de « Mes pratiques » et l'ancienne adresse `/boutique-et-rendez-vous/` (301) y mènent.
 - Logo de l'en-tête : symbole plus grand par rapport au texte (capitales réduites de 20 %), logo un peu plus grand à l'écran.
 
 - **Page Boutique supprimée**, menu allégé.

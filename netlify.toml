@@ -57,7 +57,7 @@
 # ---------------------------------------------------------------------------
 [[redirects]]
   from = "/boutique-et-rendez-vous/*"
-  to = "/planning-et-tarifs/#soins-et-cadeaux"
+  to = "/planning-et-tarifs/#pratiques-et-cadeaux"
   status = 301
 
 [[redirects]]

@@ -27,7 +27,7 @@ const bonASavoir = [
 ];
 ---
 <Base
-  titre="Planning, tarifs, soins et cartes cadeaux — Pilates à Ligné (44)"
+  titre="Planning, tarifs, pratiques corporelles et cartes cadeaux — Pilates à Ligné (44)"
   description="Planning des cours de Pilates à Ligné, cartes et tarifs, séances individuelles (équilibre postural, libération myofasciale, réflexologie, reprogrammation neuro-posturale) et cartes cadeaux. Réservation en ligne."
   fil={[{ nom: 'Planning et tarifs', url: '/planning-et-tarifs/' }]}
   jsonld={[faqJsonld]}
@@ -38,7 +38,7 @@ const bonASavoir = [
     <div class="groupe-boutons">
       <a class="bouton" href="#planning">Voir le planning</a>
       <a class="bouton bouton--secondaire" href="#tarifs">Voir les cartes</a>
-      <a class="bouton bouton--secondaire" href="#soins-et-cadeaux">Soins et cartes cadeaux</a>
+      <a class="bouton bouton--secondaire" href="#pratiques-et-cadeaux">Pratiques corporelles et cartes cadeaux</a>
     </div>
   </EnTetePage>
 
@@ -70,14 +70,14 @@ const bonASavoir = [
     </div>
   </section>
 
-  <!-- Boutique : soins individuels et cartes cadeaux, widget YouMeThem -->
-  <section class="section section--lin" id="soins-et-cadeaux" aria-labelledby="soins-titre">
+  <!-- Boutique : pratiques corporelles et posturales en séance individuelle, cartes cadeaux (widget YouMeThem) -->
+  <section class="section section--lin" id="pratiques-et-cadeaux" aria-labelledby="pratiques-cadeaux-titre">
     <div class="conteneur">
       <div class="flux-l colonne-texte">
-        <h2 id="soins-titre">Soins et cartes cadeaux</h2>
+        <h2 id="pratiques-cadeaux-titre">Pratiques corporelles et posturales, cartes cadeaux</h2>
         <p class="texte-secondaire">Les séances individuelles d'équilibre postural, de libération myofasciale, de réflexologie et de reprogrammation neuro-posturale se réservent ici, ainsi que les cartes cadeaux à offrir. Paiement en ligne.</p>
       </div>
-      <WidgetYouMeThem type="boutique" libelle="les soins et cartes cadeaux" />
+      <WidgetYouMeThem type="boutique" libelle="les pratiques corporelles et cartes cadeaux" />
       <p class="tarifs__aide texte-secondaire">Une question avant de réserver ? <a href="/contact/">Écrivez-moi</a> ou appelez-moi au <a href={telephoneLien}>{parametres.telephone}</a>.</p>
     </div>
   </section>
