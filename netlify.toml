@@ -134,11 +134,6 @@
 
 # Variantes du nouveau domaine
 [[redirects]]
-  from = "https://axe-et-mouvement.fr/*"
-  to = "https://www.axe-et-mouvement.fr/:splat"
-  status = 301
-  force = true
-[[redirects]]
   from = "https://axeetmouvement.fr/*"
   to = "https://www.axe-et-mouvement.fr/:splat"
   status = 301
