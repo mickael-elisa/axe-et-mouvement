@@ -1,9 +1,11 @@
 ---
+import { echapper } from '../../lib/texte';
 import Base from '../../layouts/Base.astro';
 import Icone from '../../components/Icone.astro';
 import CarteSituation from '../../components/CarteSituation.astro';
 import { contact as c, parametres, telephoneLien, adresseLigne, itineraire } from '../../lib/donnees';
-const acces = parametres.acces.replace(/\[([^\]]+)\]/g, '<mark class="a-completer">$1</mark>');
+// Le texte du CMS est d'abord échappé : aucune balise saisie ne passe.
+const acces = echapper(parametres.acces ?? '').replace(/\[([^\]]+)\]/g, '<mark class="a-completer">$1</mark>');
 const r = parametres.reseaux;
 ---
 <Base

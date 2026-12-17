@@ -62,7 +62,9 @@ const r = parametres.reseaux;
 <style>
   .avant-pied { padding-block: var(--e-6); }
   @media (min-width: 1024px) { .avant-pied { display: none; } }
-  .pied { padding-block: var(--e-24) var(--e-8); font-size: var(--t-s); font-weight: 300; }
+  /* Marge basse augmentée : le badge « Powered by Netlify » (offre gratuite, en bas à droite)
+     ne recouvre plus la dernière ligne du pied de page quand on arrive en bas. */
+  .pied { padding-block: var(--e-24) calc(var(--e-8) + 4.5rem); font-size: var(--t-s); font-weight: 300; }
   .pied a { color: var(--c-creme); text-decoration: none; }
   .pied a:hover { text-decoration: underline; text-underline-offset: 5px; text-decoration-color: var(--c-accent); }
   .pied__grille { display: grid; gap: var(--e-12) var(--e-8); grid-template-columns: 1fr; }

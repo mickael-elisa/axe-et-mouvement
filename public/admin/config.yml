@@ -6,6 +6,8 @@
 # sur le site d'entraînement, avec le même fichier dans toutes les branches.
 
 locale: fr
+# Brouillon -> relecture -> publication : rien ne part en ligne sans clic sur « Publier ».
+publish_mode: editorial_workflow
 logo_url: /logo/axe-et-mouvement-horizontal-couleur.svg
 media_folder: public/media/uploads
 public_folder: /media/uploads
@@ -26,10 +28,10 @@ collections:
       - { label: Titre, name: titre, widget: string }
       - { label: "Accroche (carte de l'accueil)", name: accroche, widget: string }
       - { label: "Trois verbes", name: verbes, widget: string, hint: "Séparés par « · »" }
-      - { label: "Ce que c'est", name: description, widget: text }
+      - { label: "Ce que c'est", name: description, widget: text, hint: "Mise en forme possible : `**gras**`, `*italique*`, `==mot en couleur==`." }
       - { label: "Pour qui", name: pour_qui, widget: text, hint: "Commencez une ligne par « - » pour en faire une puce. Les autres lignes s'affichent comme du texte." }
-      - { label: "Ce qu'on travaille en séance", name: en_seance, widget: text }
-      - { label: "Ce que ça ne fait pas", name: ne_fait_pas, widget: text }
+      - { label: "Ce qu'on travaille en séance", name: en_seance, widget: text, hint: "Mise en forme possible : `**gras**`, `*italique*`, `==mot en couleur==`." }
+      - { label: "Ce que ça ne fait pas", name: ne_fait_pas, widget: text, hint: "Mise en forme possible : `**gras**`, `*italique*`, `==mot en couleur==`." }
       - { label: "Formats disponibles", name: formats, widget: list, field: { label: Format, name: format, widget: string } }
       - { label: "Mention d'avertissement", name: avertissement, widget: string, required: false }
       - { label: "Ordre", name: ordre, widget: number, value_type: int }
@@ -84,24 +86,24 @@ collections:
         file: src/content/pages/accueil.json
         fields:
           - { label: "Titre principal", name: titre_hero, widget: string }
-          - { label: "Sous-titre", name: sous_titre, widget: text }
+          - { label: "Sous-titre", name: sous_titre, widget: text, hint: "Mise en forme possible : `**gras**`, `*italique*`, `==mot en couleur==`." }
           - { label: "Trois preuves", name: preuves, widget: list, field: { label: Preuve, name: preuve, widget: string }, hint: "{taille} = taille maximale des groupes" }
           - { label: "Question d'accroche", name: probleme_titre, widget: string }
           - { label: "Réponse en une phrase", name: probleme_chapeau, widget: string }
-          - { label: "Texte", name: probleme_texte, widget: list, field: { label: Paragraphe, name: p, widget: text } }
+          - { label: "Texte", name: probleme_texte, widget: list, field: { label: Paragraphe, name: p, widget: text, hint: "Mise en forme possible : `**gras**`, `*italique*`, `==mot en couleur==`." } }
           - { label: "Pratiques : titre", name: pratiques_titre, widget: string }
-          - { label: "Pratiques : texte", name: pratiques_texte, widget: text }
+          - { label: "Pratiques : texte", name: pratiques_texte, widget: text, hint: "Mise en forme possible : `**gras**`, `*italique*`, `==mot en couleur==`." }
           - { label: "Praticien : titre", name: praticien_titre, widget: string }
-          - { label: "Praticien : texte", name: praticien_texte, widget: list, field: { label: Paragraphe, name: p, widget: text } }
+          - { label: "Praticien : texte", name: praticien_texte, widget: list, field: { label: Paragraphe, name: p, widget: text, hint: "Mise en forme possible : `**gras**`, `*italique*`, `==mot en couleur==`." } }
           - label: "Comment ça se passe"
             name: etapes
             widget: list
             fields:
               - { label: Titre, name: titre, widget: string }
-              - { label: Texte, name: texte, widget: text }
+              - { label: Texte, name: texte, widget: text, hint: "Mise en forme possible : `**gras**`, `*italique*`, `==mot en couleur==`." }
           - { label: "Bénéfices", name: benefices, widget: list, field: { label: Bénéfice, name: b, widget: string } }
           - { label: "Sportifs : titre", name: sportifs_titre, widget: string }
-          - { label: "Sportifs : texte", name: sportifs_texte, widget: text }
+          - { label: "Sportifs : texte", name: sportifs_texte, widget: text, hint: "Mise en forme possible : `**gras**`, `*italique*`, `==mot en couleur==`." }
           - { label: "Formats : titre", name: formats_titre, widget: string }
           - { label: "Formats : texte", name: formats_texte, widget: string }
           - { label: "Phrase de clôture", name: cloture, widget: string }
@@ -110,7 +112,7 @@ collections:
         file: src/content/pages/praticien.json
         fields:
           - { label: Titre, name: titre, widget: string }
-          - { label: Chapeau, name: chapeau, widget: text }
+          - { label: Chapeau, name: chapeau, widget: text, hint: "Mise en forme possible : `**gras**`, `*italique*`, `==mot en couleur==`." }
           - { label: "Afficher la mention « texte provisoire »", name: texte_provisoire, widget: boolean, default: false }
           - { label: Portrait, name: portrait, widget: image, required: false, hint: "Format portrait 3:4, 1200 px de haut suffisent." }
           - { label: "Description du portrait (pour les malvoyants)", name: portrait_alt, widget: string }
@@ -130,7 +132,7 @@ collections:
           - { label: "Certifications et formations", name: certifications, widget: list, field: { label: Certification, name: c, widget: string } }
           - { label: "Encadré nom : titre", name: nom_titre, widget: string }
           - { label: "Encadré nom : accroche", name: nom_accroche, widget: string }
-          - { label: "Encadré nom : texte", name: nom_texte, widget: text }
+          - { label: "Encadré nom : texte", name: nom_texte, widget: text, hint: "Mise en forme possible : `**gras**`, `*italique*`, `==mot en couleur==`." }
       - label: Contact
         name: contact
         file: src/content/pages/contact.json
@@ -154,7 +156,7 @@ collections:
           - { label: "Nom complet (avec le praticien)", name: nom_complet, widget: string }
           - { label: "Praticien", name: praticien, widget: string }
           - { label: "Baseline", name: baseline, widget: string }
-          - { label: "Phrase de positionnement (pied de page)", name: phrase_positionnement, widget: text }
+          - { label: "Phrase de positionnement (pied de page)", name: phrase_positionnement, widget: text, hint: "Mise en forme possible : `**gras**`, `*italique*`, `==mot en couleur==`." }
           - { label: "Lien des boutons « Réserver »", name: url_reservation, widget: string, hint: "Par défaut, le planning du site : /planning-et-tarifs/#planning" }
           - { label: "Clé des widgets YouMeThem (token)", name: youmethem_token, widget: string, hint: "Fournie par YouMeThem. Ne la changez que si YouMeThem vous en donne une nouvelle." }
           - { label: "Page publique YouMeThem (secours)", name: url_youmethem, widget: string, required: false, hint: "Affichée si un widget ne se charge pas. Ex. : https://www.youmethem.fr/fr/groupe/…" }
@@ -178,7 +180,7 @@ collections:
               - { label: "Ouverture (HH:MM)", name: ouverture, widget: string }
               - { label: "Fermeture (HH:MM)", name: fermeture, widget: string }
               - { label: "Jours pour Google", name: code, widget: select, multiple: true, options: [Monday, Tuesday, Wednesday, Thursday, Friday, Saturday, Sunday] }
-          - { label: "Accès (texte facultatif sous le titre Accès, page Contact)", name: acces, widget: text, required: false }
+          - { label: "Accès (texte facultatif sous le titre Accès, page Contact)", name: acces, widget: text, required: false, hint: "Mise en forme possible : `**gras**`, `*italique*`, `==mot en couleur==`." }
           - { label: "Nombre maximum de personnes par groupe", name: taille_groupe_max, widget: string, required: false }
           - { label: "Années d'enseignement", name: annees_enseignement, widget: string }
           - label: Réseaux

@@ -68,6 +68,18 @@ Adresse : `https://www.axe-et-mouvement.fr/admin/`, connexion avec un compte Git
 
 Chaque publication déclenche une reconstruction du site (1 à 2 minutes). Les textes n'acceptent pas de HTML : la mise en page ne peut pas être cassée depuis le CMS. Les espaces insécables et apostrophes typographiques sont ajoutés automatiquement.
 
+## Version 6.18
+
+- Pied de page : marge basse augmentée pour que le badge « Powered by Netlify » (imposé sur l'offre gratuite pour les sites créés depuis le 19 août 2026, retirable seulement en offre payante) ne masque plus le crédit NAO INSIGHT.
+
+## Version 6.17 (administration : brouillons, mise en forme, aide)
+
+- **Brouillon puis publication** (`publish_mode: editorial_workflow`) : rien ne part en ligne sans clic sur « Publier ». Decap crée une branche `cms/…` par modification en cours ; ses déploiements sont en noindex.
+- **Mise en forme bornée** dans tous les textes du CMS : `**gras**`, `*italique*`, `==mot en couleur==` (bois de rose foncé `--c-accent-texte`, voile clair sur fond sombre). Converti au build par `scripts/typographie.mjs`, après l'échappement d'Astro : aucune balise saisie ne passe. Marques retirées dans `<title>`, attributs (`alt`, `content`…) et JSON-LD. Rappel en aide sous chaque champ texte long.
+- **Guide d'aide** dans l'administration : bouton « Aide » (visible une fois connecté) qui ouvre `public/admin/guide.html` dans un panneau.
+- **Sécurité** : les champs « Accès » (Contact) et certifications (Le coach) sont échappés avant affichage (`src/lib/texte.ts`).
+- `netlify.toml` : noindex pour tous les déploiements de branche et aperçus (`[context.branch-deploy]`, `[context.deploy-preview]`), qui remplacent les contextes `preprod` et `bac-a-sable`.
+
 ## Version 6.16
 
 - « Soins » remplacé, à la demande de Mickaël qui n'est pas thérapeute : section boutique « Pratiques corporelles et posturales, cartes cadeaux », bouton « Pratiques corporelles et cartes cadeaux », ancre `#pratiques-et-cadeaux` (boutons « Prendre rendez-vous » et redirection de l'ancienne boutique mis à jour). Les phrases « ce n'est pas un soin » (Pilates, libération myofasciale) sont gardées.

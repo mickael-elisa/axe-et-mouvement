@@ -55,6 +55,7 @@
   --c-or-profond: #7C6244;   /* liens et petits textes d'accent sur clair (5,0) */
   --c-accent: #B8706E;        /* Bois de rose : décor, pastilles, grands chiffres (3,3 sur crème, jamais en texte courant) */
   --c-accent-voile: #F1DDD8;  /* fond teinté, texte brun dessus */
+  --c-accent-texte: #8F4D4A;  /* bois de rose foncé, lisible en texte courant (5,5 sur crème) */
   --c-erreur: #8E2F24;
   --c-succes: #2F5C46;
 
@@ -420,3 +421,7 @@ a:hover { text-decoration-thickness: 2px; }
   border: 0; border-bottom: 1px solid var(--filet-fort); border-radius: 0; min-height: 44px;
 }
 .section--sable .widget-ymt__repli { background: var(--c-creme); }
+
+/* Mot mis en valeur depuis le CMS (==mot==) : bois de rose lisible, voile clair sur fond sombre */
+.mise-en-valeur { color: var(--c-accent-texte); }
+.section--sombre .mise-en-valeur { color: var(--c-accent-voile); }

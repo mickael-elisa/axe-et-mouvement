@@ -11,6 +11,15 @@
     .bandeau-admin--essai { background: #f6c945; color: #2f2620; }
     .bloque { max-width: 36rem; margin: 15vh auto; padding: 0 20px; font: 17px/1.6 system-ui, sans-serif; color: #2f2620; }
     .bloque h1 { font-size: 24px; }
+    /* Bouton d'aide et panneau du guide, hors de l'interface Decap */
+    .aide-bouton { position: fixed; right: 18px; bottom: 18px; z-index: 10000; display: none; min-height: 44px; padding: 10px 18px; border: 0; border-radius: 22px; background: #45362A; color: #FAF7F1; font: 600 15px system-ui, sans-serif; cursor: pointer; box-shadow: 0 6px 20px rgba(0,0,0,.25); }
+    .aide-bouton.est-visible { display: block; }
+    .bandeau-admin--essai ~ .aide-bouton { bottom: 64px; }
+    .aide-panneau { position: fixed; top: 0; right: 0; bottom: 0; z-index: 10001; width: min(480px, 100vw); background: #FAF7F1; box-shadow: -10px 0 30px rgba(0,0,0,.25); display: none; flex-direction: column; }
+    .aide-panneau.est-ouvert { display: flex; }
+    .aide-panneau header { display: flex; justify-content: space-between; align-items: center; padding: 10px 14px; border-bottom: 1px solid #E4DCCD; font: 600 15px system-ui, sans-serif; color: #2F2620; }
+    .aide-panneau button { min-height: 40px; padding: 6px 14px; border: 1px solid #2F2620; background: transparent; border-radius: 20px; font: 600 14px system-ui, sans-serif; cursor: pointer; }
+    .aide-panneau iframe { flex: 1; border: 0; width: 100%; }
   </style>
 </head>
 <body>
@@ -70,6 +79,34 @@
         b.textContent = "Site d'entraînement : vos modifications ne touchent pas le vrai site. Elles apparaissent ici en 1 à 2 minutes.";
         document.body.appendChild(b);
       }
+
+    })();
+  </script>
+  <script>
+    (function () {
+      // Bouton « Aide » : visible une fois connecté, ouvre le guide dans un panneau.
+      var bouton = document.createElement('button');
+      bouton.type = 'button'; bouton.className = 'aide-bouton'; bouton.textContent = 'Aide';
+      bouton.setAttribute('aria-expanded', 'false');
+      var panneau = document.createElement('aside');
+      panneau.className = 'aide-panneau'; panneau.setAttribute('aria-label', 'Aide');
+      panneau.innerHTML = '<header><span>Aide : modifier mon site</span><button type="button">Fermer</button></header><iframe title="Guide de l\'administration" src="about:blank"></iframe>';
+      document.body.appendChild(bouton); document.body.appendChild(panneau);
+      var iframe = panneau.querySelector('iframe');
+      var basculer = function (ouvrir) {
+        if (ouvrir && iframe.getAttribute('src') === 'about:blank') iframe.setAttribute('src', '/admin/guide.html');
+        panneau.classList.toggle('est-ouvert', ouvrir);
+        bouton.setAttribute('aria-expanded', String(ouvrir));
+        if (ouvrir) panneau.querySelector('button').focus(); else bouton.focus();
+      };
+      bouton.addEventListener('click', function () { basculer(!panneau.classList.contains('est-ouvert')); });
+      panneau.querySelector('button').addEventListener('click', function () { basculer(false); });
+      document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && panneau.classList.contains('est-ouvert')) basculer(false); });
+      var connecte = function () {
+        try { return !!(localStorage.getItem('decap-cms-user') || localStorage.getItem('netlify-cms-user')); } catch (e) { return false; }
+      };
+      var maj = function () { bouton.classList.toggle('est-visible', connecte()); };
+      maj(); setInterval(maj, 1000); window.addEventListener('storage', maj);
     })();
   </script>
 </body>

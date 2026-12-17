@@ -1,4 +1,5 @@
 ---
+import { echapper } from '../lib/texte';
 import { Picture } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import EnTetePage from '../components/EnTetePage.astro';
@@ -9,8 +10,9 @@ import posterShortSpine from '../assets/photos/coach-short-spine-frame.jpg';
 import Clip from '../components/Clip.astro';
 
 const paragraphes = (t: string) => t.split(/\n\s*\n/).filter(Boolean);
+// Le texte du CMS est d'abord échappé : aucune balise saisie ne passe.
 const marque = (t: string) =>
-  t.replace(/\[([^\]]+)\]/g, '<mark class="a-completer">$1</mark>');
+  echapper(t).replace(/\[([^\]]+)\]/g, '<mark class="a-completer">$1</mark>');
 const site = Astro.site!;
 const personne = {
   '@context': 'https://schema.org',
