@@ -3,8 +3,10 @@
 //
 // Mise en forme que le client peut taper dans n'importe quel texte du CMS :
 //   **mot**  -> gras        *mot* -> italique        ==mot== -> mot en couleur (bois de rose)
-// Le texte est déjà échappé par Astro : aucune balise saisie ne passe, seules ces trois
-// marques deviennent du HTML. Dans les titres d'onglet, attributs (alt, description…)
+//   [texte](https://…)  -> lien (aussi /page/, mailto:, tel:) ; un lien vers un autre site
+//   s'ouvre dans un nouvel onglet.
+// Le texte est déjà échappé par Astro : aucune balise saisie ne passe, seules ces
+// marques deviennent du HTML, et un lien n'accepte que les adresses listées ci-dessus. Dans les titres d'onglet, attributs (alt, description…)
 // et données JSON-LD, les marques sont simplement retirées.
 // S'applique aussi aux textes saisis dans le CMS : le client n'a rien à faire.
 import { readdir, readFile, writeFile } from 'node:fs/promises';
@@ -34,12 +36,19 @@ const corriger = (t) =>
 const GRAS = /\*\*(?=\S)([^*<>]+?)(?<=\S)\*\*/g;
 const COULEUR = /==(?=\S)([^=<>]+?)(?<=\S)==/g;
 const ITALIQUE = /(^|[^*\p{L}\d])\*(?=\S)([^*<>]+?)(?<=\S)\*(?![*\p{L}\d])/gu;
+const LIEN = /\[([^\[\]<>]+?)\]\(((?:https?:\/\/|mailto:|tel:|\/|#)[^\s()<>"']+)\)/g;
+const SITE = /^https?:\/\/(www\.)?axe-et-mouvement\.fr(\/|$)/;
+const lien = (_, texte, url) =>
+  /^https?:/.test(url) && !SITE.test(url)
+    ? `<a href="${url}" target="_blank" rel="noopener">${texte}<span class="visuellement-cache"> (nouvel onglet)</span></a>`
+    : `<a href="${url}">${texte}</a>`;
 const mettreEnForme = (t) =>
   t
+    .replace(LIEN, lien)
     .replace(GRAS, '<strong>$1</strong>')
     .replace(COULEUR, '<span class="mise-en-valeur">$1</span>')
     .replace(ITALIQUE, '$1<em>$2</em>');
-const retirerMarques = (t) => t.replace(GRAS, '$1').replace(COULEUR, '$1').replace(ITALIQUE, '$1$2');
+const retirerMarques = (t) => t.replace(LIEN, '$1').replace(GRAS, '$1').replace(COULEUR, '$1').replace(ITALIQUE, '$1$2');
 // Attributs lisibles par les humains ou les moteurs : on y retire les marques.
 const nettoyerBalise = (b) =>
   b.replace(/\b(alt|title|content|aria-label|placeholder)="([^"]*)"/g, (m, a, v) => `${a}="${retirerMarques(v)}"`);

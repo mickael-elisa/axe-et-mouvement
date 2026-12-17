@@ -68,6 +68,13 @@ Adresse : `https://axe-et-mouvement.fr/admin/`, connexion avec un compte GitHub 
 
 Chaque publication déclenche une reconstruction du site (1 à 2 minutes). Les textes n'acceptent pas de HTML : la mise en page ne peut pas être cassée depuis le CMS. Les espaces insécables et apostrophes typographiques sont ajoutés automatiquement.
 
+## Version 6.21 (administration)
+
+- Liens dans les textes du CMS : `[texte](adresse)`, converti par `scripts/typographie.mjs`. Adresses acceptées : `https://`, `http://`, `/page/`, `#ancre`, `mailto:`, `tel:` (tout le reste, dont `javascript:`, reste du texte brut). Lien vers un autre site : nouvel onglet, `rel="noopener"`, mention « (nouvel onglet) » pour les lecteurs d'écran. Marques retirées dans les titres, attributs et JSON-LD.
+- `le-coach.astro` : la marque « [à compléter] » ignore désormais les crochets suivis d'une parenthèse (liens).
+- Réglages : « Nom du site » et « Praticien » masqués (`widget: hidden`, valeurs conservées) ; aides sur « Nom complet » et « Baseline » ; aides de mise en forme et guide d'administration complétés (liens).
+- JSON-LD de la page Le coach : ajout de la reprogrammation neuro-posturale dans `knowsAbout`.
+
 ## Version 6.20
 
 - Accueil, téléphones tenus droit : vidéo verticale dédiée (`public/media/hero-loop-portrait.mp4`, 540×960) et image d'attente recadrée (`hero-frame-portrait.jpg`). Chaque extrait est cadré sur l'action (Mickaël pour les deux premiers, les participantes pour le cours collectif). Choix selon `(max-aspect-ratio: 4/5)`, mis à jour si l'écran change (rotation, fenêtre redimensionnée).

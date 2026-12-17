@@ -12,7 +12,7 @@ import Clip from '../components/Clip.astro';
 const paragraphes = (t: string) => t.split(/\n\s*\n/).filter(Boolean);
 // Le texte du CMS est d'abord échappé : aucune balise saisie ne passe.
 const marque = (t: string) =>
-  echapper(t).replace(/\[([^\]]+)\]/g, '<mark class="a-completer">$1</mark>');
+  echapper(t).replace(/\[([^\]]+)\](?!\()/g, '<mark class="a-completer">$1</mark>');
 const site = Astro.site!;
 const personne = {
   '@context': 'https://schema.org',
@@ -21,7 +21,7 @@ const personne = {
   name: parametres.praticien,
   jobTitle: 'Éducateur sportif, professeur de Pilates',
   worksFor: { '@id': new URL('/#studio', site).href },
-  knowsAbout: ['Pilates', 'Équilibre postural', 'Libération myofasciale', 'Réflexologie'],
+  knowsAbout: ['Pilates', 'Équilibre postural', 'Libération myofasciale', 'Réflexologie', 'Reprogrammation neuro-posturale'],
   hasCredential: p.certifications.filter((c) => !c.includes('[')).map((c) => ({ '@type': 'EducationalOccupationalCredential', name: c })),
   address: { '@type': 'PostalAddress', addressLocality: parametres.adresse.ville, postalCode: parametres.adresse.code_postal, addressCountry: 'FR' },
   sameAs: Object.values(parametres.reseaux).filter(Boolean),
