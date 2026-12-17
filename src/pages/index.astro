@@ -9,6 +9,7 @@ import {
 } from '../lib/donnees';
 
 import posterHero from '../assets/photos/hero-frame.jpg';
+import posterHeroPortrait from '../assets/photos/hero-frame-portrait.jpg';
 import photoPraticien from '../assets/photos/coach-chaise-correction-pied.jpg';
 import photoSportifs from '../assets/photos/reformer-short-spine.jpg';
 import posterPrive from '../assets/photos/prive-pilates-frame.jpg';
@@ -18,6 +19,9 @@ import posterCollectif from '../assets/photos/collectif-frame.jpg';
 // Image d'attente du hero : préchargée, prioritaire (LCP).
 const heroMobile = await getImage({ src: posterHero, width: 760, format: 'webp', quality: 58 });
 const heroLarge = await getImage({ src: posterHero, width: 1600, format: 'webp', quality: 64 });
+// Écrans en portrait (téléphones) : image et vidéo recadrées sur Mickaël.
+const heroPortrait = await getImage({ src: posterHeroPortrait, width: 506, format: 'webp', quality: 62 });
+const PORTRAIT = '(max-aspect-ratio: 4/5)';
 
 
 const formats = [
@@ -38,18 +42,20 @@ const chiffres = [
   surHero
   appelFinal
 >
-  <link slot="head" rel="preload" as="image" href={heroMobile.src} media="(max-width: 767.98px)" fetchpriority="high" />
-  <link slot="head" rel="preload" as="image" href={heroLarge.src} media="(min-width: 768px)" fetchpriority="high" />
+  <link slot="head" rel="preload" as="image" href={heroPortrait.src} media={PORTRAIT} fetchpriority="high" />
+  <link slot="head" rel="preload" as="image" href={heroMobile.src} media="(min-aspect-ratio: 4/5) and (max-width: 767.98px)" fetchpriority="high" />
+  <link slot="head" rel="preload" as="image" href={heroLarge.src} media="(min-aspect-ratio: 4/5) and (min-width: 768px)" fetchpriority="high" />
   <!-- Animations prêtes avant le premier affichage : évite que les blocs apparaissent puis disparaissent -->
   <script is:inline slot="head">if('IntersectionObserver' in window&&!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('anim-ok');</script>
 
   <!-- Hero -->
   <section class="hero section--sombre" aria-labelledby="hero-titre">
     <picture class="hero__media">
+      <source media={PORTRAIT} srcset={heroPortrait.src} />
       <source media="(max-width: 767.98px)" srcset={heroMobile.src} />
       <img src={heroLarge.src} alt="" width="1600" height="900" fetchpriority="high" decoding="async" />
     </picture>
-    <video class="hero__media hero__video" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1" data-src="/media/hero-loop.mp4" width="1600" height="900"></video>
+    <video class="hero__media hero__video" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1" data-src="/media/hero-loop.mp4" data-src-portrait="/media/hero-loop-portrait.mp4" width="1600" height="900"></video>
     <div class="hero__voile" aria-hidden="true"></div>
     <div class="conteneur hero__contenu">
       <p class="capitales hero__lieu hero__entree" style="--i:0">Studio privé à Ligné, près de Nantes</p>
@@ -398,10 +404,21 @@ const chiffres = [
   const reduit = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const economie = (navigator as any).connection?.saveData === true;
   if (video && !reduit && !economie) {
+    // Téléphone tenu droit : version verticale, cadrée sur Mickaël.
+    // Le choix suit l'écran : rotation du téléphone, fenêtre redimensionnée.
+    const portrait = window.matchMedia('(max-aspect-ratio: 4/5)');
+    const source = () => new URL((portrait.matches && video.dataset.srcPortrait) || video.dataset.src!, document.baseURI).href;
     const lancer = () => {
-      video.src = video.dataset.src!;
+      video.src = source();
       video.addEventListener('playing', () => video.classList.add('est-prete'), { once: true });
       video.play().catch(() => {});
+      portrait.addEventListener('change', () => {
+        const voulue = source();
+        if (video.currentSrc === voulue) return;
+        const instant = video.currentTime;
+        video.src = voulue;
+        video.addEventListener('loadedmetadata', () => { video.currentTime = instant; video.play().catch(() => {}); }, { once: true });
+      });
     };
     if (document.readyState === 'complete') setTimeout(lancer, 300);
     else window.addEventListener('load', () => setTimeout(lancer, 300), { once: true });
