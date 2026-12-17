@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Aide — modifier mon site</title>
+<style>
+  :root { --ink: #2f2620; --mute: #6e5642; --accent: #8f4d4a; --fond: #faf7f1; --panneau: #ede6da; --filet: #e4dccd; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--fond); color: var(--ink); font: 16px/1.6 system-ui, -apple-system, "Segoe UI", sans-serif; }
+  main { max-width: 42rem; margin: 0 auto; padding: 28px 22px 60px; }
+  h1 { font-size: 26px; line-height: 1.2; margin: 0 0 6px; }
+  h2 { font-size: 19px; margin: 32px 0 8px; padding-top: 18px; border-top: 1px solid var(--filet); }
+  p, li { margin: 6px 0; }
+  ol, ul { padding-left: 1.3em; }
+  .lead { color: var(--mute); }
+  code { background: var(--panneau); padding: 1px 6px; border-radius: 3px; font-size: 15px; }
+  table { border-collapse: collapse; width: 100%; margin: 10px 0; font-size: 15px; }
+  th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--filet); vertical-align: top; }
+  th { border-bottom: 2px solid var(--ink); }
+  .note { background: var(--panneau); border-left: 4px solid var(--accent); padding: 10px 14px; margin: 14px 0; }
+  .couleur { color: var(--accent); }
+  nav { display: flex; flex-wrap: wrap; gap: 6px 14px; margin: 14px 0 0; font-size: 15px; }
+  a { color: var(--accent); }
+</style>
+</head>
+<body>
+<main>
+  <h1>Modifier mon site</h1>
+  <p class="lead">Le mémo pour mettre à jour les textes, photos, pratiques et réglages du site Axe &amp; Mouvement.</p>
+  <nav aria-label="Sommaire">
+    <a href="#principe">Le principe</a><a href="#modifier">Modifier un contenu</a><a href="#publier">Publier</a><a href="#mise-en-forme">Mise en forme</a><a href="#images">Photos</a><a href="#entrainement">S'entraîner</a><a href="#probleme">En cas de souci</a>
+  </nav>
+
+  <h2 id="principe">Le principe</h2>
+  <p>Chaque modification passe par trois états : <b>brouillon</b>, <b>en relecture</b>, puis <b>publié</b>. Tant que vous n'avez pas cliqué sur « Publier », rien ne change sur le site en ligne.</p>
+  <p>Après publication, le site se reconstruit tout seul : comptez <b>1 à 2 minutes</b> avant de voir le changement (actualisez la page du site).</p>
+  <p>La mise en page est protégée : vous modifiez les textes et les images, jamais la présentation. Vous ne pouvez pas « casser » le site.</p>
+
+  <h2 id="modifier">Modifier un contenu</h2>
+  <ol>
+    <li>Dans le menu de gauche, choisissez la rubrique : <b>Mes pratiques</b>, <b>Témoignages</b>, <b>Questions fréquentes</b>, <b>Textes des pages</b> ou <b>Réglages du site</b> (téléphone, horaires, adresse, réseaux…).</li>
+    <li>Cliquez sur l'élément à modifier.</li>
+    <li>Modifiez les champs. Le petit texte gris sous chaque champ explique ce qu'il contient et où il s'affiche.</li>
+    <li>Cliquez sur <b>Enregistrer</b> en haut : votre modification est gardée en brouillon.</li>
+  </ol>
+
+  <h2 id="publier">Publier</h2>
+  <ol>
+    <li>En haut de l'élément enregistré, passez son état de « Brouillon » à <b>« Prêt »</b> (l’état intermédiaire « En cours de révision » est facultatif).</li>
+    <li>Cliquez sur <b>Publier</b>, puis <b>Publier maintenant</b>.</li>
+    <li>Patientez 1 à 2 minutes et vérifiez sur le site.</li>
+  </ol>
+  <p>L'onglet <b>Flux éditorial</b>, en haut, rassemble toutes vos modifications en cours : brouillons, en cours de révision, prêtes à publier. Vous pouvez y reprendre une modification plus tard.</p>
+  <div class="note"><p>Vous avez changé d'avis ? Tant que ce n'est pas publié, ouvrez la modification et choisissez « Supprimer les modifications non publiées ».</p></div>
+
+  <h2 id="mise-en-forme">Mise en forme des textes</h2>
+  <p>Dans les textes, vous pouvez mettre quelques mots en valeur en les entourant de signes :</p>
+  <table>
+    <thead><tr><th>Vous tapez</th><th>Sur le site</th></tr></thead>
+    <tbody>
+      <tr><td><code>**respiration**</code></td><td><b>respiration</b> (gras)</td></tr>
+      <tr><td><code>*respiration*</code></td><td><i>respiration</i> (italique)</td></tr>
+      <tr><td><code>==respiration==</code></td><td><span class="couleur">respiration</span> (couleur du site)</td></tr>
+    </tbody>
+  </table>
+  <p>Gardez-les pour quelques mots : un texte où tout est mis en valeur ne met plus rien en valeur. Dans les listes (paragraphes, bénéfices, certifications…), le bouton <b>Ajouter</b> crée un élément de plus, et vous pouvez les réordonner en les faisant glisser.</p>
+
+  <h2 id="images">Photos</h2>
+  <ul>
+    <li>Utilisez de préférence la photo d'origine, envoyée depuis votre téléphone ou votre ordinateur : <b>pas une photo reçue par WhatsApp</b>, qui est compressée et paraîtra floue.</li>
+    <li>Le site redimensionne et allège les photos tout seul. Évitez seulement les fichiers de plus de 10 Mo.</li>
+    <li>Remplissez toujours le champ de description de la photo : il est lu aux personnes malvoyantes et aide Google.</li>
+    <li>Si des personnes sont reconnaissables, gardez leur accord écrit.</li>
+  </ul>
+
+  <h2 id="entrainement">S'entraîner sans risque</h2>
+  <p>Un site d'entraînement est à votre disposition : <b>bac-a-sable--axe-et-mouvement.netlify.app/admin</b>. Il fonctionne exactement comme l'administration du vrai site, avec un bandeau jaune en bas de l'écran. Vos essais y apparaissent en 1 à 2 minutes, sans jamais toucher au site en ligne.</p>
+
+  <h2 id="probleme">En cas de souci</h2>
+  <ul>
+    <li><b>Le changement n'apparaît pas</b> : attendez 2 minutes, puis actualisez la page du site. Vérifiez dans le « Flux éditorial » que la modification est bien publiée et non restée en brouillon.</li>
+    <li><b>Une erreur s'affiche ou un champ refuse d'enregistrer</b> : un champ obligatoire est peut-être vide (il apparaît en rouge).</li>
+    <li><b>Vous avez publié une erreur</b> : corrigez simplement le texte et publiez à nouveau. Rien n'est jamais perdu : chaque version est gardée.</li>
+    <li><b>Les créneaux, cartes et la boutique</b> ne se modifient pas ici : ils viennent de votre espace YouMeThem.</li>
+    <li>Pour tout le reste, contactez Adeline (NAO INSIGHT) : <a href="https://nao-insight.fr">nao-insight.fr</a>.</li>
+  </ul>
+</main>
+</body>
+</html>

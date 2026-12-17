@@ -84,7 +84,7 @@ const verbes = (v: string) => v.split('·').map((x) => x.trim()).join(', ');
           </dl>
           {p.avertissement && <p class="pratique__avertissement">{p.avertissement}</p>}
           {p.rendez_vous
-            ? <p><a class="bouton" href="/planning-et-tarifs/#soins-et-cadeaux">Prendre rendez-vous<span class="visuellement-cache"> : {p.titre}</span></a></p>
+            ? <p><a class="bouton" href="/planning-et-tarifs/#pratiques-et-cadeaux">Prendre rendez-vous<span class="visuellement-cache"> : {p.titre}</span></a></p>
             : <p><a class="bouton" href="/planning-et-tarifs/#planning">Réserver un cours<span class="visuellement-cache"> : {p.titre}</span></a></p>}
           {p.video && posters[p.video] ? (
             <Clip src={p.video} poster={posters[p.video]} legende={p.video_legende} titre={p.titre} />

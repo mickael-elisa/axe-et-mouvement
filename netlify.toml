@@ -8,14 +8,13 @@
 [functions]
   directory = "netlify/functions"
 
-# Préproduction (branche preprod, https://preprod--NOM-DU-SITE.netlify.app) :
-# build normal, puis en-tête noindex ajouté à ce déploiement seulement,
-# pour que Google n'indexe pas la préprod. La production n'est pas concernée.
-[context.preprod]
+# Tous les sites qui ne sont pas la production (préprod, bac à sable, brouillons de
+# l'administration, aperçus de pull request) : build normal, puis en-tête noindex
+# ajouté à ces déploiements seulement. La production n'est pas concernée.
+[context.branch-deploy]
   command = "npm run build && printf '\\n/*\\n  X-Robots-Tag: noindex\\n' >> dist/_headers"
 
-# Site d'entraînement à l'administration (branche bac-a-sable) : jamais indexé non plus.
-[context.bac-a-sable]
+[context.deploy-preview]
   command = "npm run build && printf '\\n/*\\n  X-Robots-Tag: noindex\\n' >> dist/_headers"
 
 # ---------------------------------------------------------------------------
@@ -57,7 +56,7 @@
 # ---------------------------------------------------------------------------
 [[redirects]]
   from = "/boutique-et-rendez-vous/*"
-  to = "/planning-et-tarifs/#soins-et-cadeaux"
+  to = "/planning-et-tarifs/#pratiques-et-cadeaux"
   status = 301
 
 [[redirects]]
