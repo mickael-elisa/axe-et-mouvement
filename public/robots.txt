@@ -3,4 +3,4 @@ Allow: /
 Disallow: /admin/
 Disallow: /contact/merci/
 
-Sitemap: https://www.axe-et-mouvement.fr/sitemap-index.xml
+Sitemap: https://axe-et-mouvement.fr/sitemap-index.xml

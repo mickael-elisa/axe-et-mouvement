@@ -61,68 +61,68 @@
 
 [[redirects]]
   from = "https://www.mickaelformpilates.com/le-coach"
-  to = "https://www.axe-et-mouvement.fr/le-coach/"
+  to = "https://axe-et-mouvement.fr/le-coach/"
   status = 301
   force = true
 [[redirects]]
   from = "https://www.mickaelformpilates.com/pilates"
-  to = "https://www.axe-et-mouvement.fr/mes-pratiques/#pilates"
+  to = "https://axe-et-mouvement.fr/mes-pratiques/#pilates"
   status = 301
   force = true
 [[redirects]]
   from = "https://www.mickaelformpilates.com/reflexologie"
-  to = "https://www.axe-et-mouvement.fr/mes-pratiques/#reflexologie"
+  to = "https://axe-et-mouvement.fr/mes-pratiques/#reflexologie"
   status = 301
   force = true
 [[redirects]]
   from = "https://www.mickaelformpilates.com/r%C3%A9flexologie"
-  to = "https://www.axe-et-mouvement.fr/mes-pratiques/#reflexologie"
+  to = "https://axe-et-mouvement.fr/mes-pratiques/#reflexologie"
   status = 301
   force = true
 [[redirects]]
   from = "https://www.mickaelformpilates.com/pilates-r%C3%A9flexologie"
-  to = "https://www.axe-et-mouvement.fr/mes-pratiques/"
+  to = "https://axe-et-mouvement.fr/mes-pratiques/"
   status = 301
   force = true
 [[redirects]]
   from = "https://www.mickaelformpilates.com/equilibre-postural-ap"
-  to = "https://www.axe-et-mouvement.fr/mes-pratiques/#equilibre-postural"
+  to = "https://axe-et-mouvement.fr/mes-pratiques/#equilibre-postural"
   status = 301
   force = true
 [[redirects]]
   from = "https://www.mickaelformpilates.com/tarifs*"
-  to = "https://www.axe-et-mouvement.fr/planning-et-tarifs/"
+  to = "https://axe-et-mouvement.fr/planning-et-tarifs/"
   status = 301
   force = true
 [[redirects]]
   from = "https://www.mickaelformpilates.com/planning*"
-  to = "https://www.axe-et-mouvement.fr/planning-et-tarifs/"
+  to = "https://axe-et-mouvement.fr/planning-et-tarifs/"
   status = 301
   force = true
 [[redirects]]
   from = "https://www.mickaelformpilates.com/cartes-cadeaux*"
-  to = "https://www.axe-et-mouvement.fr/planning-et-tarifs/"
+  to = "https://axe-et-mouvement.fr/planning-et-tarifs/"
   status = 301
   force = true
 [[redirects]]
   from = "https://www.mickaelformpilates.com/stages*"
-  to = "https://www.axe-et-mouvement.fr/"
+  to = "https://axe-et-mouvement.fr/"
   status = 301
   force = true
 [[redirects]]
   from = "https://www.mickaelformpilates.com/videotheque*"
-  to = "https://www.axe-et-mouvement.fr/"
+  to = "https://axe-et-mouvement.fr/"
   status = 301
   force = true
 [[redirects]]
   from = "https://www.mickaelformpilates.com/contact"
-  to = "https://www.axe-et-mouvement.fr/contact/"
+  to = "https://axe-et-mouvement.fr/contact/"
   status = 301
   force = true
 # Tout le reste de l'ancien domaine → accueil
 [[redirects]]
   from = "https://www.mickaelformpilates.com/*"
-  to = "https://www.axe-et-mouvement.fr/"
+  to = "https://axe-et-mouvement.fr/"
   status = 301
   force = true
 [[redirects]]
@@ -131,19 +131,15 @@
   status = 301
   force = true
 
-# Variantes du nouveau domaine
-[[redirects]]
-  from = "https://axe-et-mouvement.fr/*"
-  to = "https://www.axe-et-mouvement.fr/:splat"
-  status = 301
-  force = true
+# Variantes du nouveau domaine (le domaine principal est axe-et-mouvement.fr, sans www ;
+# Netlify redirige lui-même www.axe-et-mouvement.fr vers lui)
 [[redirects]]
   from = "https://axeetmouvement.fr/*"
-  to = "https://www.axe-et-mouvement.fr/:splat"
+  to = "https://axe-et-mouvement.fr/:splat"
   status = 301
   force = true
 [[redirects]]
   from = "https://www.axeetmouvement.fr/*"
-  to = "https://www.axe-et-mouvement.fr/:splat"
+  to = "https://axe-et-mouvement.fr/:splat"
   status = 301
   force = true

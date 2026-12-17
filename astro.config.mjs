@@ -8,7 +8,7 @@ const apercu = process.env.APERCU === '1';
 
 
 export default defineConfig({
-  site: 'https://www.axe-et-mouvement.fr',
+  site: 'https://axe-et-mouvement.fr',
   trailingSlash: apercu ? 'ignore' : 'always',
   build: {
     format: apercu ? 'file' : 'directory',

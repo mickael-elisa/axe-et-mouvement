@@ -45,11 +45,11 @@ netlify.toml            build, en-têtes de sécurité, redirections 301
 1. **Dépôt GitHub** `mickael-elisa/axe-et-mouvement` (compte de Mickaël, privé). Pousser ce dossier sur la branche `main`, puis créer la branche `preprod`.
 2. **Netlify** : « Add new site » → importer le dépôt. Build et dossier de publication sont lus dans `netlify.toml`.
 3. **Application OAuth GitHub** (Settings → Developer settings → OAuth Apps) :
-   - Homepage URL : `https://www.axe-et-mouvement.fr`
-   - Callback URL : `https://www.axe-et-mouvement.fr/.netlify/functions/callback`
+   - Homepage URL : `https://axe-et-mouvement.fr`
+   - Callback URL : `https://axe-et-mouvement.fr/.netlify/functions/callback`
    - Dans Netlify → Site settings → Environment variables : `GITHUB_CLIENT_ID` et `GITHUB_CLIENT_SECRET`.
 4. Dans `public/admin/config.yml`, remplacer `PROPRIETAIRE/axe-et-mouvement` par le vrai dépôt.
-5. **Domaine** : `www.axe-et-mouvement.fr` en domaine principal ; `axe-et-mouvement.fr`, `mickaelformpilates.com` et `www.mickaelformpilates.com` en alias (les redirections 301 de `netlify.toml` en dépendent).
+5. **Domaine** : `axe-et-mouvement.fr` (sans www) en domaine principal ; `www.axe-et-mouvement.fr`, `mickaelformpilates.com` et `www.mickaelformpilates.com` en alias (les redirections 301 de `netlify.toml` en dépendent).
 6. **Formulaire** : Netlify → Forms → activer la détection, puis notifications email vers l'adresse de Mickaël. Prévoir une alerte à 80 soumissions/mois (quota gratuit : 100).
 7. `npm run verifier -- --strict` doit passer.
 8. Tester les redirections 301 depuis l'ancien domaine. **Les chemins exacts de l'ancien site Wix sont à relever avant la bascule** : seul `/le-coach` a été vérifié.
@@ -57,7 +57,7 @@ netlify.toml            build, en-têtes de sécurité, redirections 301
 
 ## Utiliser l'interface d'administration
 
-Adresse : `https://www.axe-et-mouvement.fr/admin/`, connexion avec un compte GitHub autorisé sur le dépôt.
+Adresse : `https://axe-et-mouvement.fr/admin/`, connexion avec un compte GitHub autorisé sur le dépôt.
 
 | Pour… | Aller dans |
 |---|---|
@@ -68,9 +68,18 @@ Adresse : `https://www.axe-et-mouvement.fr/admin/`, connexion avec un compte Git
 
 Chaque publication déclenche une reconstruction du site (1 à 2 minutes). Les textes n'acceptent pas de HTML : la mise en page ne peut pas être cassée depuis le CMS. Les espaces insécables et apostrophes typographiques sont ajoutés automatiquement.
 
+## Version 6.20
+
+- Accueil, téléphones tenus droit : vidéo verticale dédiée (`public/media/hero-loop-portrait.mp4`, 540×960) et image d'attente recadrée (`hero-frame-portrait.jpg`). Chaque extrait est cadré sur l'action (Mickaël pour les deux premiers, les participantes pour le cours collectif). Choix selon `(max-aspect-ratio: 4/5)`, mis à jour si l'écran change (rotation, fenêtre redimensionnée).
+
+## Version 6.19
+
+- **Domaine principal sans www** : `https://axe-et-mouvement.fr`, comme réglé dans Netlify (qui redirige lui-même `www`). Adresse de référence (`astro.config.mjs`), plan du site (`robots.txt`), redirections et connexion de l'administration (`SITE_PRODUCTION`) alignées ; la règle `axe-et-mouvement.fr` → `www` est supprimée (elle provoquait une boucle de redirection).
+- Application OAuth GitHub : Homepage `https://axe-et-mouvement.fr`, callback `https://axe-et-mouvement.fr/.netlify/functions/callback`.
+
 ## Version 6.18
 
-- Pied de page : marge basse augmentée pour que le badge « Powered by Netlify » (imposé sur l'offre gratuite pour les sites créés depuis le 19 août 2026, retirable seulement en offre payante) ne masque plus le crédit NAO INSIGHT.
+- Pied de page : marge basse de 4 rem pour que le badge « Powered by Netlify » (imposé sur l'offre gratuite pour les sites créés depuis le 19 août 2026, retirable seulement en offre payante) ne masque plus le crédit NAO INSIGHT.
 
 ## Version 6.17 (administration : brouillons, mise en forme, aide)
 
@@ -86,7 +95,7 @@ Chaque publication déclenche une reconstruction du site (1 à 2 minutes). Les t
 
 ## Version 6.15 (site d'entraînement à l'administration)
 
-- L'administration se connecte via `https://www.axe-et-mouvement.fr` (constante `SITE_PRODUCTION` en tête du script de `public/admin/index.html`) : elle ne fonctionne qu'une fois le domaine branché sur Netlify.
+- L'administration se connecte via `https://axe-et-mouvement.fr` (constante `SITE_PRODUCTION` en tête du script de `public/admin/index.html`) : elle ne fonctionne qu'une fois le domaine branché sur Netlify.
 
 - Branche `bac-a-sable` : un site d'entraînement (`https://bac-a-sable--NOM-DU-SITE.netlify.app/admin/`) où Mickaël peut s'exercer dans l'administration sans toucher au vrai site.
 - `public/admin/index.html` choisit la branche selon l'adresse : production → `main`, `bac-a-sable--…` → `bac-a-sable` (avec un bandeau jaune), préprod et autres préversions → administration bloquée. La section `backend` a quitté `config.yml` pour ce fichier.

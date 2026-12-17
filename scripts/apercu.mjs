@@ -25,7 +25,7 @@ for await (const f of html(racine)) {
   const prefixe = relative(dirname(f), racine).split(sep).filter(Boolean).map(() => '..').join('/');
   const rel = (c) => (prefixe ? `${prefixe}/` : '') + c;
   let s = await readFile(f, 'utf8');
-  s = s.replace(/(href|src|poster|srcset|data-src)="(\/[^"]*)"/g, (_, attr, val) => {
+  s = s.replace(/(href|src|poster|srcset|data-src(?:-[a-z]+)?)="(\/[^"]*)"/g, (_, attr, val) => {
     if (val.startsWith('//')) return `${attr}="${val}"`;
     if (attr === 'srcset') return `${attr}="${val.split(',').map((x) => x.trim().replace(/^\//, rel(''))).join(', ')}"`;
     if (attr === 'href' && estPage(val)) return `${attr}="${rel(page(val))}"`;
