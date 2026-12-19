@@ -1,19 +1,19 @@
 {
-  "ordre": 2,
-  "ancre": "equilibre-postural",
-  "titre": "Équilibre postural selon AP",
-  "icone": "posture",
-  "accroche": "Retrouver alignement et stabilité",
-  "verbes": "Se réaligner · Stabiliser · Ajuster",
-  "description": "L'Équilibre Postural selon AP est une méthode de posturologie douce et sans cracking, développée par Alfred Pfennig, un Heilpraktiker en Allemagne. Inspirée de la méthode Dorn, cette approche manuelle peut aider à soulager les inconforts musculaires et articulaires, tout en offrant des bienfaits globaux pour le corps.",
   "pour_qui": "Peut aider à soulager :\n- les inconforts musculaires et articulaires ;\n- les migraines, les céphalées, les vertiges et les névralgies ;\n- les sciatiques et les cruralgies ;\n- les tendinites et les capsulites ;\n- le bruxisme.\nPeut aussi contribuer à améliorer la posture.",
-  "en_seance": "Observation, tests d'appui, réalignement corporel.",
+  "accroche": "Retrouver alignement et stabilité",
+  "ancre": "equilibre-postural",
+  "icone": "posture",
+  "avertissement": "L'équilibre postural ne se substitue pas à un avis médical.",
+  "verbes": "Se réaligner · Stabiliser · Ajuster",
   "ne_fait_pas": "Ce n'est pas un diagnostic. Je ne remplace ni votre médecin ni votre kinésithérapeute.",
+  "titre": "Équilibre postural selon AP",
+  "ordre": 3,
+  "video_legende": "",
+  "en_seance": "Observation, tests d'appui, réalignement corporel.",
+  "rendez_vous": true,
+  "video": "",
   "formats": [
     "Individuel"
   ],
-  "avertissement": "L'équilibre postural ne se substitue pas à un avis médical.",
-  "video": "",
-  "video_legende": "",
-  "rendez_vous": true
+  "description": "L'Équilibre Postural selon AP est une méthode de posturologie douce et sans cracking, développée par Alfred Pfennig, un Heilpraktiker en Allemagne. Inspirée de la méthode Dorn, cette approche manuelle peut aider à soulager les inconforts musculaires et articulaires, tout en offrant des bienfaits globaux pour le corps."
 }
