@@ -1,10 +1,43 @@
 {
-  "titre": "Mickaël Elisa, le coach",
+  "nom_texte": "L'axe, c'est l'organisation du corps : les appuis, l'alignement, la colonne. Le mouvement, c'est ce que cet axe permet quand il est disponible. Tout mon travail tient dans cette relation.",
+  "portrait_alt": "Mickaël sur le reformer du studio, assis en équilibre sur le box, jambes tendues vers l'avant.",
   "chapeau": "Ancien basketteur semi-professionnel, éducateur sportif, professeur de Pilates depuis plus de dix ans. Et toujours en formation.",
   "texte_provisoire": false,
-  "portrait": "",
-  "portrait_alt": "Mickaël sur le reformer du studio, assis en équilibre sur le box, jambes tendues vers l'avant.",
   "citation": "Écouter son corps, c'est déjà avancer.",
+  "parcours": [
+    {
+      "etape": "13 ans",
+      "evenement": "Premiers pas en basket-ball"
+    },
+    {
+      "etape": "Jusqu'à 30 ans",
+      "evenement": "Niveau national et semi-professionnel"
+    },
+    {
+      "etape": "Éducateur sportif",
+      "evenement": "Enfants, associations, adultes, seniors"
+    },
+    {
+      "etape": "Un cours d'essai",
+      "evenement": "Découverte du Pilates"
+    },
+    {
+      "etape": "Deux certificats",
+      "evenement": "Pilates tapis et appareils, niveau super avancé "
+    },
+    {
+      "etape": "Sept ans en studio",
+      "evenement": "Enseignement du Pilates"
+    },
+    {
+      "etape": "Plus de 10 ans",
+      "evenement": "D'enseignement aujourd'hui"
+    },
+    {
+      "etape": "Intervention en entreprise ",
+      "evenement": "Sensibilisation et accompagnement  à l'activité physique et au bien-être "
+    }
+  ],
   "sections": [
     {
       "titre": "Du sport à l'accompagnement du mouvement",
@@ -31,40 +64,8 @@
       "texte": "Mon objectif n'est pas de corriger votre posture, mais de mieux comprendre comment votre corps s'organise, comment il s'adapte et comment retrouver de nouvelles possibilités de mouvement."
     }
   ],
-  "parcours": [
-    {
-      "etape": "13 ans",
-      "evenement": "Premiers pas en basket-ball"
-    },
-    {
-      "etape": "Jusqu'à 30 ans",
-      "evenement": "Niveau national et semi-professionnel"
-    },
-    {
-      "etape": "Éducateur sportif",
-      "evenement": "Enfants, associations, adultes, seniors"
-    },
-    {
-      "etape": "Un cours d'essai",
-      "evenement": "Découverte du Pilates"
-    },
-    {
-      "etape": "Deux certificats",
-      "evenement": "Pilates tapis et appareils, niveau super avancé"
-    },
-    {
-      "etape": "Sept ans en studio",
-      "evenement": "Enseignement du Pilates"
-    },
-    {
-      "etape": "Plus de 10 ans",
-      "evenement": "D'enseignement aujourd'hui"
-    },
-    {
-      "etape": "Aujourd'hui",
-      "evenement": "Certifié en reprogrammation neuro-posturale"
-    }
-  ],
+  "titre": "Mickaël Elisa, le coach",
+  "nom_accroche": "Trouver son axe, libérer son mouvement.",
   "certifications": [
     "BPJEPS APT, Brevet professionnel de la jeunesse, de l'éducation populaire et du sport, « Activités physiques pour tous »",
     "Formation complète Pilates, tapis et appareils, Pilates Nantes®",
@@ -73,9 +74,8 @@
     "Praticien en Équilibre Postural selon AP©, The Balance®",
     "Libération myofasciale, Simon Dumas",
     "Membre de la FPMP et de la FIRMA",
-    "Reprogrammation neuro-posturale (RNP)"
+    "Reprogrammation neuro-posturale (Labo RNP)"
   ],
-  "nom_titre": "Axe & Mouvement, pourquoi ce nom ?",
-  "nom_accroche": "Trouver son axe, libérer son mouvement.",
-  "nom_texte": "L'axe, c'est l'organisation du corps : les appuis, l'alignement, la colonne. Le mouvement, c'est ce que cet axe permet quand il est disponible. Tout mon travail tient dans cette relation."
+  "portrait": "",
+  "nom_titre": "Axe & Mouvement, pourquoi ce nom ?"
 }
