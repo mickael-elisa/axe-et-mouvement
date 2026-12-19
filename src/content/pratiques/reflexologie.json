@@ -1,19 +1,19 @@
 {
-  "ordre": 4,
-  "ancre": "reflexologie",
-  "titre": "Réflexologie",
-  "icone": "reflexologie",
-  "accroche": "Apaiser le système nerveux, mieux récupérer",
-  "verbes": "Stimuler · Réguler · Apaiser",
-  "description": "Une approche différente du corps, par les zones réflexes, pour apaiser le système nerveux et compléter l'accompagnement.",
   "pour_qui": "Personnes en recherche de détente et de sérénité, souhaitant améliorer la qualité de leur sommeil, relâcher les tensions et s'accorder un véritable temps de récupération.",
-  "en_seance": "Séance allongée, en accompagnement du travail de mouvement.",
+  "accroche": "Apaiser le système nerveux, mieux récupérer",
+  "ancre": "reflexologie",
+  "icone": "reflexologie",
+  "avertissement": "La réflexologie ne se substitue pas à un avis médical.",
+  "verbes": "Stimuler · Réguler · Apaiser",
   "ne_fait_pas": "Aucune visée thérapeutique.",
+  "titre": "Réflexologie",
+  "ordre": 5,
+  "video_legende": "",
+  "en_seance": "Séance allongée, en accompagnement du travail de mouvement.",
+  "rendez_vous": true,
+  "video": "",
   "formats": [
     "Individuel"
   ],
-  "avertissement": "La réflexologie ne se substitue pas à un avis médical.",
-  "video": "",
-  "video_legende": "",
-  "rendez_vous": true
+  "description": "Une approche différente du corps, par les zones réflexes, pour apaiser le système nerveux et compléter l'accompagnement."
 }
